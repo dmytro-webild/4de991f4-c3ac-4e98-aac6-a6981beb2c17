@@ -124,11 +124,7 @@ export default function Layout() {
                   href: "#stories"
                 },
                 {
-                  text: "Book a Call",
-                  href: "#booking"
-                },
-                {
-                  text: "Digital Presence Audit",
+                  text: "Free Audit & Booking",
                   href: "#contact"
                 },
                 {

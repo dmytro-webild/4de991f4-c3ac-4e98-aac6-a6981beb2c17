@@ -15,7 +15,6 @@ import TestimonialGlassSlider from "@/components/sections/testimonial/Testimonia
 import ClientStoriesSpotlight from "@/components/sections/testimonial/ClientStoriesSpotlight";
 import FaqStickyAccordion from "@/components/sections/faq/FaqStickyAccordion";
 import BookingCalendarSection from "@/components/sections/booking/BookingCalendarSection";
-import ContactFluidForm from "@/components/sections/contact/ContactFluidForm";
 import KeynoteAuditCta from "@/components/sections/cta/KeynoteAuditCta";
 
 export default function HomePage() {
@@ -541,45 +540,27 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="booking" data-webild-section="BookingCalendarSection" data-webild-section-id="BookingCalendarSection-1" data-section="booking">
+      <div id="contact" data-webild-section="BookingCalendarSection" data-webild-section-id="BookingCalendarSection-1" data-section="contact">
         <BookingCalendarSection
-          label="Direct Booking"
-          title="Pick a time and book"
-          mutedTitle="on Google Calendar."
-          description="Choose a session, date, and time to open a pre-filled Google Calendar invite with Chris invited and Google Meet ready to attach."
+          label="Free Audit & Direct Booking"
+          title="Stop losing tonight’s leads."
+          mutedTitle="Book your free audit."
+          description="Most leads book with the first business that replies. Pick a session and time to uncover where inquiries slip through — and walk away with a clear booking roadmap you keep free."
           hostEmail="chris@nuvaluxecollective.com"
           hostName="Chris Montiel"
-          fallbackCtaText="Prefer to send details first? Request the free audit"
-          fallbackCtaHref="#contact"
-        />
-      </div>
-
-      <div id="contact" data-webild-section="ContactFluidForm" data-webild-section-id="ContactFluidForm-1" data-section="contact">
-        <ContactFluidForm
-          tag="Free Audit"
-          title="Find where your leads get stuck."
-          mutedTitle="leads get stuck."
-          nameLabel="Full name"
-          phoneLabel="Phone number"
-          emailLabel="Work email"
-          companyLabel="Business name"
-          appointmentDateLabel="Preferred appointment date"
-          appointmentTimeLabel="Preferred appointment time"
-          appointmentTimePlaceholder="Select a time"
-          messageLabel="Website URL & biggest bottleneck"
-          submitText="Request My Free Digital Presence Audit"
-          reassurance="No obligation · Practical roadmap · Zero high-pressure pitch"
-          variant="status"
-          status={{
-            online: "Audit desk open",
-            responseLabel: "Review turnaround",
-            responseValue: "< 2 hrs",
-            queue: [
-              { title: "Website conversion review", meta: "Included", done: true },
-              { title: "After-hours reply test", meta: "Included", done: true },
-              { title: "CRM & booking roadmap", meta: "Included", done: true }
-            ]
-          }}
+          statusOnline="Audit desk open"
+          responseLabel="Review turnaround"
+          responseValue="< 2 hrs"
+          deliverables={[
+            { title: "Website conversion review", meta: "Included", done: true },
+            { title: "After-hours reply test", meta: "Included", done: true },
+            { title: "CRM & booking roadmap", meta: "Included", done: true }
+          ]}
+          processSteps={[
+            { step: "01", title: "Lock your slot", detail: "Instant request receipt" },
+            { step: "02", title: "Focused audit", detail: "Pinpoint every lead leak" },
+            { step: "03", title: "Keep the roadmap", detail: "Zero pressure to buy" }
+          ]}
           avatars={[
             {
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NJIHmRbfE0tq10SMZSbWCMbEzm/uploaded-1798256579796-ek68jwvz.jpg?_wi=2",
@@ -597,16 +578,23 @@ export default function HomePage() {
               initials: "LG"
             }
           ]}
-          note="Replies within 2 hours"
-          successText="Audit request submitted successfully. We will review your conversion flow shortly."
-          sendingText="Submitting audit request..."
-          errorText="Submission failed. Please check your inputs and try again."
+          nameLabel="Full name"
+          phoneLabel="Phone number"
+          emailLabel="Work email"
+          companyLabel="Business name"
+          messageLabel="Website URL & biggest bottleneck"
           placeholders={{
             name: "Jordan Hayes",
             phone: "",
+            email: "",
             company: "Northstar Properties",
             message: "https://yourbusiness.com — tell us where inquiries slow down"
           }}
+          submitText="Reserve My Free Audit & Time Slot"
+          sendingText="Locking in your audit slot..."
+          successText="Audit Slot Requested — Check Your Email"
+          errorText="Submission failed — please retry"
+          reassurance="Zero obligation · No long-term contracts · Practical roadmap you keep"
         />
       </div>
 
