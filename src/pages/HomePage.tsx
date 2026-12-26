@@ -360,8 +360,8 @@ export default function HomePage() {
               role: "Shop Manager",
               industry: "Auto Services",
               metric: "24/7 text-back",
-              imageSrc: "photo://smiling auto detailing shop owner portrait modern clean garage warm light",
-              imageAlt: "Devon Carter, Auto Services Shop Manager"
+              imageSrc: "https://img.b2bpic.net/free-photo/mechanic-explaining-quotation-customer_1170-1558.jpg",
+              imageAlt: "Mechanic explaining quotation to a customer"
             },
             {
               quote: "Late-night booking requests finally turn into confirmed studio visits instead of waiting for Monday voicemail callbacks.",
@@ -369,8 +369,8 @@ export default function HomePage() {
               role: "Studio Director",
               industry: "Salons & Wellness",
               metric: "Auto reminders",
-              imageSrc: "photo://confident salon spa director portrait warm minimalist neutral interior",
-              imageAlt: "Elena Morales, Salon and Wellness Studio Director"
+              imageSrc: "https://img.b2bpic.net/free-photo/confident-adult-businesswoman-leaning-wall_1262-1768.jpg",
+              imageAlt: "Confident Adult Businesswoman Leaning on Wall"
             }
           ]}
           cta={{
