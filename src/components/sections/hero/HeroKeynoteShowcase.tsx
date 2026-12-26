@@ -498,6 +498,24 @@ export default function HeroKeynoteShowcase({
           )}
         </motion.div>
       )}
+
+      <motion.div
+        {...rise(4)}
+        className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[length:var(--text-label)] text-muted-foreground"
+      >
+        <span className="inline-flex items-center gap-1.5">
+          <Check aria-hidden="true" size={12} className="text-accent" strokeWidth={2.5} />
+          No long-term contracts
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <Check aria-hidden="true" size={12} className="text-accent" strokeWidth={2.5} />
+          Free audit roadmap
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <Check aria-hidden="true" size={12} className="text-accent" strokeWidth={2.5} />
+          Live in days, not months
+        </span>
+      </motion.div>
     </div>
   );
 

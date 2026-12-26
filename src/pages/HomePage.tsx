@@ -12,6 +12,7 @@ import FeaturesFluidUseCases from "@/components/sections/features/FeaturesFluidU
 import ParticleBento from "@/components/showcase/ParticleBento";
 import IntegrationsStack from "@/components/sections/integrations/IntegrationsStack";
 import TestimonialGlassSlider from "@/components/sections/testimonial/TestimonialGlassSlider";
+import ClientStoriesSpotlight from "@/components/sections/testimonial/ClientStoriesSpotlight";
 import FaqStickyAccordion from "@/components/sections/faq/FaqStickyAccordion";
 import ContactFluidForm from "@/components/sections/contact/ContactFluidForm";
 import KeynoteAuditCta from "@/components/sections/cta/KeynoteAuditCta";
@@ -315,38 +316,73 @@ export default function HomePage() {
           label="Client Perspectives"
           title="Designed for teams where every inquiry counts."
           mutedTitle="every inquiry counts."
-          description="How service businesses, real estate groups, and advisory practices turn late-night interest into scheduled conversations."
+          description="Sample perspectives illustrating how service businesses, real estate groups, and advisory practices turn late-night interest into scheduled conversations."
           items={[
             {
               quote: "After-hours inquiries used to sit in our inbox until morning. Now NuvaLuxe responds right away, qualifies the project, and places them directly on our calendar.",
               name: "Rachel Lin",
               role: "Home Services Owner",
+              industry: "Home Services",
               metric: "100% lead reply",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-girl-having-fun-work_23-2147633758.jpg"
+              imageSrc: "https://img.b2bpic.net/free-photo/young-girl-having-fun-work_23-2147633758.jpg",
+              imageAlt: "Rachel Lin, Home Services Owner"
             },
             {
               quote: "We stopped losing weekend buyers to the first firm that picked up. Instant follow-up handles the basics and schedules consultations cleanly.",
               name: "David Mercer",
               role: "Real Estate Director",
+              industry: "Real Estate",
               metric: "Faster booking",
-              imageSrc: "https://img.b2bpic.net/free-photo/business-people-working-office-with-digital-tablet_1301-6623.jpg"
+              imageSrc: "https://img.b2bpic.net/free-photo/business-people-working-office-with-digital-tablet_1301-6623.jpg",
+              imageAlt: "David Mercer, Real Estate Director"
             },
             {
               quote: "Our team was buried in manual CRM entry. NuvaLuxe simplified our entire intake path so consultations arrive organized and ready to close.",
               name: "Claire Donovan",
               role: "Managing Partner",
+              industry: "Advisory",
               metric: "Clean handoffs",
-              imageSrc: "https://img.b2bpic.net/free-photo/positive-businesswoman-reading-online-articles-tablet_482257-130605.jpg"
+              imageSrc: "https://img.b2bpic.net/free-photo/positive-businesswoman-reading-online-articles-tablet_482257-130605.jpg",
+              imageAlt: "Claire Donovan, Managing Partner"
             },
             {
               quote: "The audit immediately exposed where prospects dropped off after submitting our form. Rebuilding the follow-up path changed how we handle demand.",
               name: "Marcus Vance",
               role: "Advisory Practice Founder",
+              industry: "Consulting",
               metric: "Zero lead leaks",
-              imageSrc: "https://img.b2bpic.net/free-photo/network-analyst-studying-digital-commerce-progression-reports-computer_482257-126389.jpg"
+              imageSrc: "https://img.b2bpic.net/free-photo/network-analyst-studying-digital-commerce-progression-reports-computer_482257-126389.jpg",
+              imageAlt: "Marcus Vance, Advisory Practice Founder"
+            },
+            {
+              quote: "Missed calls used to vanish while our bays were full. Missed-call text-back keeps drivers talking to us until they pick a drop-off time.",
+              name: "Devon Carter",
+              role: "Shop Manager",
+              industry: "Auto Services",
+              metric: "24/7 text-back",
+              imageSrc: "photo://smiling auto detailing shop owner portrait modern clean garage warm light",
+              imageAlt: "Devon Carter, Auto Services Shop Manager"
+            },
+            {
+              quote: "Late-night booking requests finally turn into confirmed studio visits instead of waiting for Monday voicemail callbacks.",
+              name: "Elena Morales",
+              role: "Studio Director",
+              industry: "Salons & Wellness",
+              metric: "Auto reminders",
+              imageSrc: "photo://confident salon spa director portrait warm minimalist neutral interior",
+              imageAlt: "Elena Morales, Salon and Wellness Studio Director"
             }
           ]}
+          cta={{
+            note: "Want to see where your own inquiry-to-booking path slows down?",
+            text: "Request My Free Digital Presence Audit",
+            href: "#contact"
+          }}
         />
+      </div>
+
+      <div id="stories" data-webild-section="ClientStoriesSpotlight" data-webild-section-id="ClientStoriesSpotlight-1" data-section="stories">
+        <ClientStoriesSpotlight />
       </div>
 
       <div id="faq" data-webild-section="FaqStickyAccordion" data-webild-section-id="FaqStickyAccordion-1" data-section="faq">
@@ -521,6 +557,7 @@ export default function HomePage() {
           companyLabel="Business name"
           messageLabel="Website URL & biggest bottleneck"
           submitText="Request My Free Digital Presence Audit"
+          reassurance="No obligation · Practical roadmap · Zero high-pressure pitch"
           variant="status"
           status={{
             online: "Audit desk open",

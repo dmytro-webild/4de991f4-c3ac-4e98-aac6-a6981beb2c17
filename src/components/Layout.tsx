@@ -112,8 +112,12 @@ export default function Layout() {
                   href: "#hero"
                 },
                 {
-                  text: "Client Success",
+                  text: "Client Perspectives",
                   href: "#testimonial"
+                },
+                {
+                  text: "Workflow Outcomes",
+                  href: "#stories"
                 },
                 {
                   text: "Digital Presence Audit",

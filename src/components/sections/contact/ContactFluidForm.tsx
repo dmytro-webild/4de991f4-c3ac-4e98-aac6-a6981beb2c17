@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { ArrowRight, Sparkle } from "lucide-react";
+import { ArrowRight, ShieldCheck, Sparkle } from "lucide-react";
 import FluidPanel from "@/components/kit/FluidPanel";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useImageReady, useKitMotion } from "@/components/kit/kitMotion";
@@ -21,6 +21,7 @@ type ContactFluidFormProps = {
   messageLabel?: string;
   placeholders?: { name?: string; company?: string; message?: string };
   submitText?: string;
+  reassurance?: string;
   successText?: string;
   sendingText?: string;
   errorText?: string;
@@ -60,6 +61,7 @@ const ContactFluidForm = ({
   messageLabel = "Message",
   placeholders,
   submitText = "Send message",
+  reassurance,
   successText = "Message sent, thank you",
   sendingText = "Sending...",
   errorText = "Not sent, please try again",
@@ -123,6 +125,12 @@ const ContactFluidForm = ({
               {form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : submitText}
               <ArrowRight size={14} aria-hidden="true" />
             </button>
+            {reassurance && (
+              <p className="flex items-center justify-center gap-2 text-center text-[length:var(--text-label)] text-muted-foreground">
+                <ShieldCheck size={13} className="shrink-0 text-accent" aria-hidden="true" />
+                <span>{reassurance}</span>
+              </p>
+            )}
           </motion.form>
           <motion.div
             ref={mediaRef}
