@@ -123,8 +123,11 @@ export default function ComparePlansTable({
                     <p className="font-heading text-[length:var(--text-h3)] font-medium tracking-[-0.02em] text-foreground">
                       Launch
                     </p>
-                    <p className="mt-1 text-[length:var(--text-label)] font-normal text-muted-foreground">
-                      Custom
+                    <p className="mt-1 text-[length:var(--text-label)] font-medium tabular-nums text-foreground/80">
+                      $99/mo
+                    </p>
+                    <p className="mt-0.5 text-[length:0.6875rem] font-normal tabular-nums text-muted-foreground">
+                      $497 setup
                     </p>
                   </th>
                   <th scope="col" className="w-[20%] bg-deep px-4 py-5 text-center align-bottom text-white">
@@ -134,16 +137,22 @@ export default function ComparePlansTable({
                     <p className="font-heading text-[length:var(--text-h3)] font-medium tracking-[-0.02em] text-white">
                       Growth
                     </p>
-                    <p className="mt-1 text-[length:var(--text-label)] font-normal text-white/65">
-                      Custom
+                    <p className="mt-1 text-[length:var(--text-label)] font-medium tabular-nums text-accent">
+                      $397/mo
+                    </p>
+                    <p className="mt-0.5 text-[length:0.6875rem] font-normal tabular-nums text-white/60">
+                      $1,497 setup
                     </p>
                   </th>
                   <th scope="col" className="w-[20%] px-4 py-5 text-center align-bottom">
                     <p className="font-heading text-[length:var(--text-h3)] font-medium tracking-[-0.02em] text-foreground">
                       Dominance
                     </p>
-                    <p className="mt-1 text-[length:var(--text-label)] font-normal text-muted-foreground">
-                      Custom
+                    <p className="mt-1 text-[length:var(--text-label)] font-medium tabular-nums text-foreground/80">
+                      $997/mo
+                    </p>
+                    <p className="mt-0.5 text-[length:0.6875rem] font-normal tabular-nums text-muted-foreground">
+                      $2,997 setup
                     </p>
                   </th>
                 </tr>

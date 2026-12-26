@@ -126,11 +126,11 @@ const INTENT_RULES: IntentRule[] = [
     keywords: /\b(price|pricing|cost|how much|plan|plans|tier|tiers|package|launch|growth|dominance|compare|offer)\b/i,
     reply: {
       text: [
-        "Every engagement is custom-tailored after your free audit across three tiers:",
+        "There are three transparent tiers — one-time setup fee on every plan, with no long-term contracts (cancel anytime):",
         "",
-        "• Launch — website essentials, hosting, and lead capture forms.",
-        "• Growth (most popular) — adds CRM pipeline, AI qualification, email/SMS follow-up, appointment automation, missed-call text-back, and review requests.",
-        "• Dominance — adds an AI phone receptionist, custom AI workflows, and advanced integrations.",
+        "• Launch ($99/month, $497 setup) — website essentials, hosting, mobile design, lead capture forms, basic SEO & analytics, and support.",
+        "• Growth ($397/month, $1,497 setup — Most Popular, Best Value) — everything in Launch plus AI lead qualification, automated scheduling, email & SMS follow-up, CRM pipeline, missed-call text-back, reminders, reactivation, review requests, and conversion reporting.",
+        "• Dominance ($997/month, $2,997 setup) — everything in Growth plus 24/7 AI phone receptionist, phone booking, advanced routing, custom AI agent workflows, custom integrations, advanced reporting, and priority support.",
       ].join("\n"),
       actions: [
         { label: "Compare plans side-by-side", kind: "link", href: "#compare" },
