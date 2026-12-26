@@ -262,7 +262,7 @@ export default function HomePage() {
             {
               name: "Chris Montiel",
               role: "Founder & Lead Strategist",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NJIHmRbfE0tq10SMZSbWCMbEzm/uploaded-1798256579796-ek68jwvz.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NJIHmRbfE0tq10SMZSbWCMbEzm/uploaded-1798256579796-ek68jwvz.jpg?_wi=1",
               imageAlt: "Portrait of Chris Montiel, Founder and Lead Strategist at NuvaLuxe Collective",
               imageClassName: "saturate-[0.58] sepia-[0.09] brightness-[0.97] contrast-[1.02]"
             },
@@ -534,7 +534,7 @@ export default function HomePage() {
           }}
           avatars={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NJIHmRbfE0tq10SMZSbWCMbEzm/uploaded-1798256579796-ek68jwvz.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NJIHmRbfE0tq10SMZSbWCMbEzm/uploaded-1798256579796-ek68jwvz.jpg?_wi=2",
               imageAlt: "Portrait of Chris Montiel, Founder and Lead Strategist at NuvaLuxe Collective",
               initials: "CM"
             },
