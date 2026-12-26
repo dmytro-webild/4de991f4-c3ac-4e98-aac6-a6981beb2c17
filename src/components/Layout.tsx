@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import NavbarLoginTab from "@/components/navbars/NavbarLoginTab";
 import FooterSubscribeWordmark from "@/components/sections/footer/FooterSubscribeWordmark";
+import AiChatWidget from "@/components/chat/AiChatWidget";
 
 const LOGO_URL = "https://storage.googleapis.com/webild/users/user_3NJIHmRbfE0tq10SMZSbWCMbEzm/uploaded-1798248287175-t06vqccp.png";
 
@@ -150,6 +151,7 @@ export default function Layout() {
           errorText="Could not submit. Please try again."
         />
       </footer>
+      <AiChatWidget brand="NuvaLuxe Collective" logoSrc={LOGO_URL} />
     </div>
   );
 }
