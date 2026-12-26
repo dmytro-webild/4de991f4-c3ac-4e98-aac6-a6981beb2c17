@@ -7,7 +7,13 @@ import FluidPanel from "@/components/kit/FluidPanel";
 import DepthTiltCard from "@/components/library/effects/DepthTiltCard";
 import { MotionMedia } from "@/components/kit/Media";
 
-type Member = { name: string; role?: string; imageSrc: string; imageAlt?: string };
+type Member = {
+  name: string;
+  role?: string;
+  imageSrc: string;
+  imageAlt?: string;
+  imageClassName?: string;
+};
 
 type JoinCard = { title?: string; description?: string; button?: { text: string; href: string }; imageSrc?: string; imageAlt?: string };
 
@@ -45,7 +51,7 @@ const Portrait = ({ item, index }: { item: Member; index: number }) => {
   const reduce = useReducedMotion() ?? false;
   const kit = useKitMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-4%", "4%"]);
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-1.5%", "1.5%"]);
   const delay = (index % 4) * 0.08;
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const ready = useImageReady(ref, inView);
@@ -63,18 +69,26 @@ const Portrait = ({ item, index }: { item: Member; index: number }) => {
           transition={{ duration: 0.9, ease: kit.ease, delay }}
           className="relative size-full overflow-hidden rounded-[var(--radius-image)] bg-muted"
         >
-          <motion.div style={{ y }} className="absolute inset-[-5%_0]">
+          <motion.div style={{ y }} className="absolute inset-[-2%_0]">
             <MotionMedia
               src={item.imageSrc}
               alt={item.imageAlt ?? item.name}
               loading="lazy"
               decoding="async"
               draggable={false}
-              variants={{ hide: { scale: 1.08 }, show: { scale: 1 } }}
+              variants={{ hide: { scale: 1.06 }, show: { scale: 1 } }}
               transition={{ duration: kit.slow, ease: kit.ease, delay }}
-              className="size-full object-cover saturate-[0.9]"
+              className={`size-full object-cover object-top ${item.imageClassName ?? "saturate-[0.76] contrast-[1.03] brightness-[0.98] sepia-[0.04]"}`}
             />
           </motion.div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[var(--radius-image)] bg-accent/[0.05] mix-blend-multiply"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[var(--radius-image)] bg-gradient-to-t from-deep/30 via-transparent to-deep/10 ring-1 ring-inset ring-foreground/10"
+          />
         </motion.div>
       </DepthTiltCard>
       <motion.div
