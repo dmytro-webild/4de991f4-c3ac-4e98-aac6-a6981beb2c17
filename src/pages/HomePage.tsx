@@ -14,6 +14,7 @@ import IntegrationsStack from "@/components/sections/integrations/IntegrationsSt
 import TestimonialGlassSlider from "@/components/sections/testimonial/TestimonialGlassSlider";
 import ClientStoriesSpotlight from "@/components/sections/testimonial/ClientStoriesSpotlight";
 import FaqStickyAccordion from "@/components/sections/faq/FaqStickyAccordion";
+import BookingCalendarSection from "@/components/sections/booking/BookingCalendarSection";
 import ContactFluidForm from "@/components/sections/contact/ContactFluidForm";
 import KeynoteAuditCta from "@/components/sections/cta/KeynoteAuditCta";
 
@@ -537,6 +538,19 @@ export default function HomePage() {
               icon: "crown"
             }
           ]}
+        />
+      </div>
+
+      <div id="booking" data-webild-section="BookingCalendarSection" data-webild-section-id="BookingCalendarSection-1" data-section="booking">
+        <BookingCalendarSection
+          label="Direct Booking"
+          title="Pick a time and book"
+          mutedTitle="on Google Calendar."
+          description="Choose a session, date, and time to open a pre-filled Google Calendar invite with Chris invited and Google Meet ready to attach."
+          hostEmail="chris@nuvaluxecollective.com"
+          hostName="Chris Montiel"
+          fallbackCtaText="Prefer to send details first? Request the free audit"
+          fallbackCtaHref="#contact"
         />
       </div>
 
