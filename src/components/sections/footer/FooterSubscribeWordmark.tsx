@@ -8,6 +8,7 @@ type Column = { title: string; links: Link[] };
 
 type FooterSubscribeWordmarkProps = {
   brand?: string;
+  wordmark?: string;
   logoSrc?: string;
   description?: string;
   subscribe?: { placeholder?: string; button?: string };
@@ -29,6 +30,7 @@ const DEFAULT_COLUMNS: Column[] = [
 
 export default function FooterSubscribeWordmark({
   brand = "Veyra",
+  wordmark,
   logoSrc,
   description = "One calm view of your money, built for small teams.",
   subscribe = { placeholder: "you@company.com", button: "Subscribe" },
@@ -68,21 +70,18 @@ export default function FooterSubscribeWordmark({
                 <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-[2.5rem] w-auto max-w-[14rem] object-contain" />
               ) : (
                 <>
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-black">
-                    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5 fill-current">
-                      <circle cx="10" cy="4.5" r="2" />
-                      <circle cx="10" cy="15.5" r="2" />
-                      <circle cx="4.5" cy="10" r="2" />
-                      <circle cx="15.5" cy="10" r="2" />
-                      <circle cx="10" cy="10" r="1.6" />
+                  <span aria-hidden="true" className="relative flex size-8 shrink-0 items-center justify-center rounded-[0.5rem] bg-foreground text-background">
+                    <svg viewBox="0 0 16 16" className="size-4 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M3.5 12V4l9 8V4" />
                     </svg>
-                  </div>
-                  <p className="text-[length:var(--text-h3)] font-medium leading-none tracking-[-0.03em]">{brand}</p>
+                    <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-accent" />
+                  </span>
+                  <p className="font-heading text-[length:var(--text-h3)] font-medium leading-none tracking-[-0.03em]">{brand}</p>
                 </>
               )}
             </a>
             {description && <p className="mt-5 text-balance text-[length:var(--text-body)] leading-[1.55] text-muted-foreground">{description}</p>}
-            <form onSubmit={form.onSubmit} className="mt-6 flex h-11 w-full max-w-[22rem] overflow-hidden rounded-lg border border-border bg-card">
+            <form onSubmit={form.onSubmit} className="mt-6 flex h-11 w-full max-w-[23rem] overflow-hidden rounded-full border border-border bg-card p-1">
               {form.honeypot}
               <input
                 type="email"
@@ -90,12 +89,17 @@ export default function FooterSubscribeWordmark({
                 required
                 aria-label={subscribe.placeholder ?? "Email"}
                 placeholder={subscribe.placeholder}
-                className="min-w-0 flex-1 bg-transparent px-3 text-[length:var(--text-small)] text-foreground outline-none placeholder:text-muted-foreground"
+                className="min-w-0 flex-1 bg-transparent px-4 text-[length:var(--text-small)] text-foreground outline-none placeholder:text-muted-foreground"
               />
-              <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="shrink-0 whitespace-nowrap bg-primary px-4 text-[length:var(--text-small)] font-medium text-primary-foreground transition-colors hover:bg-primary/90">
-                {form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : subscribe.button}
+              <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="shrink-0 whitespace-nowrap rounded-full bg-primary px-5 text-[length:var(--text-small)] font-medium text-primary-foreground transition-colors hover:bg-primary/90">
+                {form.sent ? "Sent" : form.sending ? "Sending..." : subscribe.button}
               </button>
             </form>
+            {(form.sent || form.failed || form.sending) && (
+              <p aria-live="polite" className="mt-2 px-1 text-[length:var(--text-label)] text-muted-foreground">
+                {form.sent ? successText : form.failed ? errorText : sendingText}
+              </p>
+            )}
           </motion.div>
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
@@ -139,12 +143,12 @@ export default function FooterSubscribeWordmark({
         </motion.div>
       </div>
 
-      <div aria-hidden="true" className="relative mt-[clamp(1rem,3vw,3rem)] flex h-[18vw] justify-center overflow-hidden">
+      <div aria-hidden="true" className="relative mt-[clamp(1rem,3vw,3rem)] flex h-[16vw] justify-center overflow-hidden">
         <motion.p
-          style={reduce ? { y: "22%" } : { y: wordY }}
-          className="whitespace-nowrap text-[length:26vw] font-medium leading-[0.8] tracking-[-0.06em] text-foreground/[0.07] will-change-transform"
+          style={reduce ? { y: "18%" } : { y: wordY }}
+          className="font-heading whitespace-nowrap text-[length:21vw] font-medium leading-[0.8] tracking-[-0.06em] text-foreground/[0.065] will-change-transform"
         >
-          {brand}
+          {wordmark ?? brand}
         </motion.p>
       </div>
     </section>

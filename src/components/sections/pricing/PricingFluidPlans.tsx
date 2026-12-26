@@ -84,8 +84,8 @@ export default function PricingFluidPlans({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {label && (
-              <motion.div {...rise(0)} className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-[length:var(--text-small)] text-foreground/85">
-                <Sparkle size={12} fill="currentColor" aria-hidden="true" />
+              <motion.div {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-[length:var(--text-label)] font-medium text-foreground/85">
+                <Sparkle size={11} fill="currentColor" className="text-accent" aria-hidden="true" />
                 <p>{label}</p>
               </motion.div>
             )}
@@ -111,13 +111,19 @@ export default function PricingFluidPlans({
         </div>
 
         <ul className={`mt-[clamp(2rem,4vw,3.5rem)] grid gap-[var(--gap)] ${columns(items.length)}`}>
-          {items.map((plan, index) => (
+          {items.map((plan, index) => {
+            const featured = items.length === 3 && index === 1;
+            return (
             <motion.li
               key={`${plan.name}-${index}`}
               initial={reduce ? false : "hide"}
               whileInView="show"
               viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-              className="kit-card flex min-w-0 flex-col p-3"
+              className={`flex min-w-0 flex-col rounded-[var(--radius-card)] p-3 ${
+                featured
+                  ? "bg-deep text-white shadow-[0_32px_80px_-28px_rgba(13,13,12,0.42)] ring-1 ring-accent/45"
+                  : "kit-card"
+              }`}
             >
               <motion.div
                 variants={{
@@ -135,14 +141,20 @@ export default function PricingFluidPlans({
                   <motion.div
                     variants={{ hide: { opacity: 0, y: 12, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1 } }}
                     transition={{ duration: base, ease, delay: 0.2 + index * 0.05 }}
-                    className="rounded-full border border-white/15 bg-black/30 px-3 py-1 text-white backdrop-blur-md"
+                    className={`rounded-full border px-3 py-1 backdrop-blur-md ${
+                      featured
+                        ? "border-accent/55 bg-accent/25 text-white"
+                        : "border-white/15 bg-black/35 text-white"
+                    }`}
                   >
-                    <p className="whitespace-nowrap text-[length:var(--text-small)] font-medium leading-[1.4]">{plan.name}</p>
+                    <p className="whitespace-nowrap text-[length:var(--text-small)] font-medium leading-[1.4]">
+                      {featured ? `${plan.name} · Most Popular` : plan.name}
+                    </p>
                   </motion.div>
                   <motion.div
                     variants={{ hide: { opacity: 0, y: 24, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1 } }}
                     transition={{ duration: base, ease, delay: 0.25 + index * 0.05 }}
-                    className="flex max-w-full items-baseline gap-1.5 rounded-[var(--radius)] border border-white/15 bg-black/30 px-4 py-2.5 text-white backdrop-blur-md"
+                    className="flex max-w-full items-baseline gap-1.5 rounded-[var(--radius)] border border-white/15 bg-black/35 px-4 py-2.5 text-white backdrop-blur-md"
                   >
                     <p className="whitespace-nowrap text-[length:var(--text-h1)] font-medium leading-none tracking-[-0.04em] tabular-nums">{plan.price}</p>
                     {plan.period && <p className="whitespace-nowrap text-[length:var(--text-small)] text-white/65">{plan.period}</p>}
@@ -155,7 +167,9 @@ export default function PricingFluidPlans({
                   <motion.p
                     variants={{ hide: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
                     transition={{ duration: base, ease, delay: 0.15 + index * 0.05 }}
-                    className="text-balance text-[length:var(--text-body)] leading-[1.55] text-muted-foreground"
+                    className={`text-balance text-[length:var(--text-body)] leading-[1.55] ${
+                      featured ? "text-white/75" : "text-muted-foreground"
+                    }`}
                   >
                     {plan.description}
                   </motion.p>
@@ -163,7 +177,7 @@ export default function PricingFluidPlans({
                 <div className="relative mt-5 h-px">
                   <motion.div
                     aria-hidden="true"
-                    className="absolute inset-0 origin-left bg-border"
+                    className={`absolute inset-0 origin-left ${featured ? "bg-white/12" : "bg-border"}`}
                     variants={{ hide: { scaleX: 0 }, show: { scaleX: 1 } }}
                     transition={{ duration: 0.8, ease, delay: 0.2 + index * 0.05 }}
                   />
@@ -177,22 +191,35 @@ export default function PricingFluidPlans({
                         transition={{ duration: fast + 0.2, ease, delay: 0.2 + index * 0.05 + row * 0.04 }}
                         className="flex items-start gap-3"
                       >
-                        <div aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full bg-foreground/[0.08] text-foreground">
+                        <div
+                          aria-hidden="true"
+                          className={`grid size-5 shrink-0 place-items-center rounded-full ${
+                            featured ? "bg-accent/20 text-accent" : "bg-foreground/[0.08] text-foreground"
+                          }`}
+                        >
                           <Check size={12} />
                         </div>
-                        <p className="min-w-0 text-[length:var(--text-small)] leading-[1.45] text-foreground/85">{feature}</p>
+                        <p className={`min-w-0 text-[length:var(--text-small)] leading-[1.45] ${featured ? "text-white/90" : "text-foreground/85"}`}>{feature}</p>
                       </motion.li>
                     ))}
                   </ul>
                 )}
                 {plan.button && (
-                  <a href={plan.button.href} className="btn-primary mt-auto w-full">
+                  <a
+                    href={plan.button.href}
+                    className={`mt-auto inline-flex min-h-[2.85rem] w-full items-center justify-center rounded-full px-5 text-[length:var(--text-small)] font-medium transition-all duration-300 ${
+                      featured
+                        ? "bg-white text-[#0d0d0c] hover:-translate-y-0.5 hover:bg-white/90"
+                        : "btn-primary"
+                    }`}
+                  >
                     {plan.button.text}
                   </a>
                 )}
               </div>
             </motion.li>
-          ))}
+            );
+          })}
         </ul>
       </div>
     </section>

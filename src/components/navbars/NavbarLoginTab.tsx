@@ -55,11 +55,12 @@ export default function NavbarLoginTab({
   });
 
   const mark = (
-    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-[1.125rem] shrink-0 fill-current">
-      <rect x="1" y="1" width="7.5" height="7.5" rx="1.5" />
-      <rect x="1" y="11.5" width="7.5" height="7.5" rx="1.5" />
-      <rect x="11.5" y="11.5" width="7.5" height="7.5" rx="1.5" />
-    </svg>
+    <span aria-hidden="true" className="relative flex size-6 shrink-0 items-center justify-center rounded-[0.4rem] bg-foreground text-background">
+      <svg viewBox="0 0 16 16" className="size-3.5 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3.5 12V4l9 8V4" />
+      </svg>
+      <span className="absolute -right-0.5 -top-0.5 size-1.5 rounded-full bg-accent" />
+    </span>
   );
 
   return (
@@ -68,33 +69,47 @@ export default function NavbarLoginTab({
         <div
           ref={plateRef}
           data-solid="false"
-          className="border-b border-transparent transition-[background-color,border-color] duration-500 data-[solid=true]:border-border data-[solid=true]:bg-background/80 data-[solid=true]:backdrop-blur-md"
+          className="border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-500 data-[solid=true]:border-border/80 data-[solid=true]:bg-background/80 data-[solid=true]:backdrop-blur-xl"
         >
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: -16 }}
+            initial={reduce ? false : { opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: base, ease, delay: 0.15 }}
-            className="mx-auto flex h-[4.5rem] w-[var(--container)] items-center gap-[clamp(1rem,2.4vw,2.25rem)]"
+            transition={{ duration: base, ease, delay: 0.1 }}
+            className="mx-auto flex h-[4.25rem] w-[var(--container)] items-center justify-between gap-4"
           >
-            <a href="#" aria-label={brand} className="flex shrink-0 items-center gap-2 text-foreground">
+            <a href="#" aria-label={brand} className="flex shrink-0 items-center gap-2.5 text-foreground">
               {logoSrc ? (
                 <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[2rem] w-auto max-w-[10rem] object-contain" />
               ) : (
                 <>
                   {mark}
-                  <p className="text-[length:var(--text-h3)] font-medium leading-none tracking-[-0.03em]">{brand}</p>
+                  <p className="font-heading text-[length:1.05rem] font-medium leading-none tracking-[-0.03em]">{brand}</p>
                 </>
               )}
             </a>
-            <div className="ml-auto flex shrink-0 items-center gap-2">
+
+            <ul className="hidden items-center gap-1 lg:flex">
+              {navItems.map((item, i) => (
+                <li key={`${i}-${item.href}`}>
+                  <a
+                    href={item.href}
+                    className="rounded-full px-3.5 py-2 text-[length:var(--text-small)] font-normal text-foreground/70 transition-colors duration-200 hover:bg-foreground/[0.045] hover:text-foreground"
+                  >
+                    {item.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex shrink-0 items-center gap-2">
               {secondaryButton && (
-                <a href={secondaryButton.href} className="btn-secondary hidden lg:inline-flex">
+                <a href={secondaryButton.href} className="hidden px-3 py-2 text-[length:var(--text-small)] font-medium text-foreground/75 transition-colors hover:text-foreground lg:inline-flex">
                   <p>{secondaryButton.text}</p>
                 </a>
               )}
               {primaryButton && (
-                <a href={primaryButton.href} className="btn-primary hidden lg:inline-flex">
-                  <p>{primaryButton.text}</p>
+                <a href={primaryButton.href} aria-label={primaryButton.text} className="btn-primary hidden min-h-[2.35rem] px-4 text-[length:0.8125rem] lg:inline-flex">
+                  <p>Free Audit</p>
                 </a>
               )}
               <button
@@ -102,7 +117,7 @@ export default function NavbarLoginTab({
                 aria-expanded={open}
                 aria-label={open ? closeText : menuText}
                 onClick={() => setOpen((value) => !value)}
-                className="flex size-11 flex-col items-center justify-center gap-[0.3rem] rounded-lg border border-border bg-card text-foreground lg:hidden"
+                className="flex size-10 flex-col items-center justify-center gap-[0.3rem] rounded-full border border-border bg-card/80 text-foreground backdrop-blur-md lg:hidden"
               >
                 <div aria-hidden="true" className={`h-px w-4 bg-current transition-transform duration-300 ${open ? "translate-y-[0.19rem] rotate-45" : ""}`} />
                 <div aria-hidden="true" className={`h-px w-4 bg-current transition-transform duration-300 ${open ? "-translate-y-[0.19rem] -rotate-45" : ""}`} />
