@@ -1,11 +1,10 @@
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowRight, Sparkle } from "lucide-react";
 import { useImageReady, useKitMotion } from "@/components/kit/kitMotion";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import FluidPanel from "@/components/kit/FluidPanel";
-import DepthTiltCard from "@/components/library/effects/DepthTiltCard";
-import { MotionMedia } from "@/components/kit/Media";
+import SpatialCardSlider from "@/components/showcase/SpatialCardSlider";
 
 type Member = {
   name: string;
@@ -15,7 +14,13 @@ type Member = {
   imageClassName?: string;
 };
 
-type JoinCard = { title?: string; description?: string; button?: { text: string; href: string }; imageSrc?: string; imageAlt?: string };
+type JoinCard = {
+  title?: string;
+  description?: string;
+  button?: { text: string; href: string };
+  imageSrc?: string;
+  imageAlt?: string;
+};
 
 type TeamFluidPortraitsProps = {
   label?: string;
@@ -46,63 +51,6 @@ const defaultJoin: JoinCard = {
   button: { text: "See open roles", href: "#" },
 };
 
-const Portrait = ({ item, index }: { item: Member; index: number }) => {
-  const ref = useRef<HTMLLIElement>(null);
-  const reduce = useReducedMotion() ?? false;
-  const kit = useKitMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-1.5%", "1.5%"]);
-  const delay = (index % 4) * 0.08;
-  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
-  const ready = useImageReady(ref, inView);
-
-  return (
-    <motion.li
-      ref={ref}
-      initial={reduce ? false : "hide"}
-      animate={reduce || (inView && ready) ? "show" : "hide"}
-      className="kit-card flex min-w-0 flex-col p-2"
-    >
-      <DepthTiltCard maxTilt={6} className="relative aspect-[4/5] w-full">
-        <motion.div
-          variants={{ hide: { clipPath: "inset(48% 0% 48% 0% round 14px)" }, show: { clipPath: "inset(0% 0% 0% 0% round 14px)" } }}
-          transition={{ duration: 0.9, ease: kit.ease, delay }}
-          className="relative size-full overflow-hidden rounded-[var(--radius-image)] bg-muted"
-        >
-          <motion.div style={{ y }} className="absolute inset-[-2%_0]">
-            <MotionMedia
-              src={item.imageSrc}
-              alt={item.imageAlt ?? item.name}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              variants={{ hide: { scale: 1.06 }, show: { scale: 1 } }}
-              transition={{ duration: kit.slow, ease: kit.ease, delay }}
-              className={`size-full object-cover object-top ${item.imageClassName ?? "saturate-[0.76] contrast-[1.03] brightness-[0.98] sepia-[0.04]"}`}
-            />
-          </motion.div>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[var(--radius-image)] bg-accent/[0.05] mix-blend-multiply"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[var(--radius-image)] bg-gradient-to-t from-deep/30 via-transparent to-deep/10 ring-1 ring-inset ring-foreground/10"
-          />
-        </motion.div>
-      </DepthTiltCard>
-      <motion.div
-        variants={{ hide: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
-        transition={{ duration: kit.base, ease: kit.ease, delay: delay + 0.3 }}
-        className="px-2 pb-2 pt-4"
-      >
-        <h3 className="text-[length:var(--text-h3)] font-medium tracking-[-0.02em] [overflow-wrap:anywhere]">{item.name}</h3>
-        {item.role && <p className="mt-1 text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">{item.role}</p>}
-      </motion.div>
-    </motion.li>
-  );
-};
-
 const TeamFluidPortraits = ({
   label = "Team",
   title = "The people behind the numbers.",
@@ -115,7 +63,7 @@ const TeamFluidPortraits = ({
 }: TeamFluidPortraitsProps) => {
   const reduce = useReducedMotion() ?? false;
   const kit = useKitMotion();
-  const joinRef = useRef<HTMLLIElement>(null);
+  const joinRef = useRef<HTMLDivElement>(null);
   const joinIn = useInView(joinRef, { once: true, margin: "0px 0px -10% 0px" });
   const joinReady = useImageReady(joinRef, joinIn);
   const rise = (delay: number) => ({
@@ -125,62 +73,107 @@ const TeamFluidPortraits = ({
     transition: { duration: kit.base, ease: kit.ease, delay },
   });
 
+  const sliderItems = items.map((item) => ({
+    title: item.name,
+    description: item.role,
+    imageSrc: item.imageSrc,
+    imageAlt: item.imageAlt ?? item.name,
+    imageClassName: item.imageClassName,
+  }));
+
   return (
-    <section aria-label={ariaLabel ?? title ?? "Team"} className={`relative py-[var(--section-space)] text-foreground ${className}`}>
+    <section
+      aria-label={ariaLabel ?? title ?? "Team"}
+      className={`relative border-t border-border/70 bg-background py-[var(--section-space)] text-foreground overflow-x-clip ${className}`}
+    >
       <div className="mx-auto w-[var(--container)]">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
           <div className="min-w-0">
             {label && (
-              <motion.div {...rise(0)} className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-foreground/85">
-                <Sparkle size={12} fill="currentColor" aria-hidden="true" />
-                <p className="whitespace-nowrap text-[length:var(--text-small)]">{label}</p>
+              <motion.div
+                {...rise(0)}
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-foreground/85"
+              >
+                <Sparkle size={11} fill="currentColor" className="text-accent" aria-hidden="true" />
+                <p className="whitespace-nowrap text-[length:var(--text-label)] font-medium leading-none">{label}</p>
               </motion.div>
             )}
-            {title && <MutedAccentTitle as="h2" text={title} muted={mutedTitle} className="mt-5 max-w-[18ch] text-[length:var(--text-h1)]" />}
+            {title && (
+              <MutedAccentTitle
+                as="h2"
+                text={title}
+                muted={mutedTitle}
+                className="mt-5 max-w-[18ch] text-[length:var(--text-h1)]"
+              />
+            )}
           </div>
           {description && (
-            <motion.p {...rise(0.12)} className="min-w-0 text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground">
+            <motion.p
+              {...rise(0.12)}
+              className="min-w-0 text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground"
+            >
               {description}
             </motion.p>
           )}
         </div>
 
-        <ul className="mt-[clamp(2rem,4vw,3.5rem)] grid grid-cols-2 gap-[var(--gap)] lg:grid-cols-3 xl:grid-cols-4">
-          {items.map((item, i) => (
-            <Portrait key={i} item={item} index={i} />
-          ))}
-          {joinCard && (
-            <motion.li
-              ref={joinRef}
-              initial={reduce ? false : "hide"}
-              animate={reduce || (joinIn && joinReady) ? "show" : "hide"}
-              className={`kit-card flex min-w-0 flex-col p-2 ${["col-span-2", "col-span-1"][items.length % 2]} ${["lg:col-span-3", "lg:col-span-2", "lg:col-span-1"][items.length % 3]} ${["xl:col-span-4", "xl:col-span-3", "xl:col-span-2", "xl:col-span-1"][items.length % 4]}`}
+        <div className="mt-[clamp(1.75rem,3.5vw,3rem)]">
+          <SpatialCardSlider
+            items={sliderItems}
+            curve={28}
+            prevLabel="Prev"
+            nextLabel="Next"
+            ariaLabel={ariaLabel ?? label ?? "Specialists"}
+          />
+        </div>
+
+        {joinCard && (
+          <motion.div
+            ref={joinRef}
+            initial={reduce ? false : "hide"}
+            animate={reduce || (joinIn && joinReady) ? "show" : "hide"}
+            className="kit-card mt-[clamp(2rem,4vw,3.25rem)] overflow-hidden p-2"
+          >
+            <motion.div
+              variants={{
+                hide: { opacity: 0, y: 18 },
+                show: { opacity: 1, y: 0 },
+              }}
+              transition={{ duration: kit.base, ease: kit.ease }}
             >
-              <motion.div
-                variants={{ hide: { clipPath: "inset(48% 0% 48% 0% round 14px)" }, show: { clipPath: "inset(0% 0% 0% 0% round 14px)" } }}
-                transition={{ duration: 0.9, ease: kit.ease }}
-                className="h-full min-h-[14rem] lg:min-h-[16rem]"
+              <FluidPanel
+                seed={60 + items.length}
+                imageSrc={joinCard.imageSrc}
+                imageAlt={joinCard.imageAlt}
+                className="flex min-h-[12rem] w-full items-end rounded-[var(--radius-image)] p-3 sm:min-h-[13.5rem] sm:p-4"
               >
-                <FluidPanel seed={60 + items.length} imageSrc={joinCard.imageSrc} imageAlt={joinCard.imageAlt} className="flex size-full items-end rounded-[var(--radius-image)] p-3">
-                  <motion.div
-                    variants={{ hide: { opacity: 0, y: 24, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1 } }}
-                    transition={{ duration: kit.base, ease: kit.ease, delay: 0.5 }}
-                    className="w-full rounded-[var(--radius)] border border-white/15 bg-black/30 p-4 text-white backdrop-blur-md"
-                  >
-                    {joinCard.title && <h3 className="text-[length:var(--text-h3)] font-medium tracking-[-0.02em]">{joinCard.title}</h3>}
-                    {joinCard.description && <p className="mt-2 text-balance text-[length:var(--text-small)] leading-[1.5] text-white/75">{joinCard.description}</p>}
-                    {joinCard.button && (
-                      <a href={joinCard.button.href} className="mt-4 inline-flex min-h-10 shrink-0 items-center self-start whitespace-nowrap justify-center gap-2 rounded-lg bg-white px-4 text-[length:var(--text-small)] font-medium text-black transition-opacity duration-300 hover:opacity-90">
-                        {joinCard.button.text}
-                        <ArrowRight size={14} aria-hidden="true" />
-                      </a>
+                <div className="flex w-full flex-col items-start justify-between gap-4 rounded-[var(--radius)] border border-white/15 bg-black/45 p-5 text-white backdrop-blur-md sm:flex-row sm:items-center sm:px-7 sm:py-6">
+                  <div className="min-w-0 max-w-[38rem]">
+                    {joinCard.title && (
+                      <h3 className="font-heading text-[length:var(--text-h3)] font-medium tracking-[-0.02em]">
+                        {joinCard.title}
+                      </h3>
                     )}
-                  </motion.div>
-                </FluidPanel>
-              </motion.div>
-            </motion.li>
-          )}
-        </ul>
+                    {joinCard.description && (
+                      <p className="mt-1.5 text-balance text-[length:var(--text-small)] leading-[1.5] text-white/80">
+                        {joinCard.description}
+                      </p>
+                    )}
+                  </div>
+                  {joinCard.button && (
+                    <a
+                      href={joinCard.button.href}
+                      className="btn-primary shrink-0 border-white bg-white text-black hover:bg-white/90"
+                    >
+                      <span>{joinCard.button.text}</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </FluidPanel>
+            </motion.div>
+          </motion.div>
+        )}
       </div>
     </section>
   );
