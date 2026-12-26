@@ -67,18 +67,22 @@ export default function FooterSubscribeWordmark({
           <motion.div {...rise(0)} className="max-w-[26rem]">
             <a href="#" aria-label={brand} className="flex items-center gap-3 text-foreground">
               {logoSrc ? (
-                <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-[2.5rem] w-auto max-w-[14rem] object-contain" />
+                <img
+                  src={logoSrc}
+                  alt={`${brand} logo`}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-9 shrink-0 rounded-[0.55rem] bg-black object-contain ring-1 ring-foreground/10"
+                />
               ) : (
-                <>
-                  <span aria-hidden="true" className="relative flex size-8 shrink-0 items-center justify-center rounded-[0.5rem] bg-foreground text-background">
-                    <svg viewBox="0 0 16 16" className="size-4 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3.5 12V4l9 8V4" />
-                    </svg>
-                    <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-accent" />
-                  </span>
-                  <p className="font-heading text-[length:var(--text-h3)] font-medium leading-none tracking-[-0.03em]">{brand}</p>
-                </>
+                <span aria-hidden="true" className="relative flex size-8 shrink-0 items-center justify-center rounded-[0.5rem] bg-foreground text-background">
+                  <svg viewBox="0 0 16 16" className="size-4 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3.5 12V4l9 8V4" />
+                  </svg>
+                  <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-accent" />
+                </span>
               )}
+              <p className="font-heading text-[length:var(--text-h3)] font-medium leading-none tracking-[-0.03em]">{brand}</p>
             </a>
             {description && <p className="mt-5 text-balance text-[length:var(--text-body)] leading-[1.55] text-muted-foreground">{description}</p>}
             <form onSubmit={form.onSubmit} className="mt-6 flex h-11 w-full max-w-[23rem] overflow-hidden rounded-full border border-border bg-card p-1">

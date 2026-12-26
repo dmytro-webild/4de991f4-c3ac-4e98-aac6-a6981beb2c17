@@ -2,12 +2,15 @@ import { Outlet } from "react-router-dom";
 import NavbarLoginTab from "@/components/navbars/NavbarLoginTab";
 import FooterSubscribeWordmark from "@/components/sections/footer/FooterSubscribeWordmark";
 
+const LOGO_URL = "https://storage.googleapis.com/webild/users/user_3NJIHmRbfE0tq10SMZSbWCMbEzm/uploaded-1798248287175-t06vqccp.png";
+
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="pill" data-card="filled" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarLoginTab
           brand="NuvaLuxe Collective"
+          logoSrc={LOGO_URL}
           navItems={[
             {
               name: "How It Works",
@@ -46,6 +49,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterSubscribeWordmark
           brand="NuvaLuxe Collective"
+          logoSrc={LOGO_URL}
           wordmark="NuvaLuxe"
           description="Turn your business inquiries into booked appointments with AI follow-up, CRM integration, and automated lead management systems."
           subscribe={{
