@@ -67,8 +67,8 @@ const DEFAULT_STORIES: ScenarioStory[] = [
     headline: "From missed evening estimates to booked site visits before morning.",
     metricValue: "2 min",
     metricLabel: "Typical inquiry-to-booking path",
-    imageSrc: "photo://modern luxury kitchen renovation contractor discussing plans on tablet with homeowner warm natural light",
-    imageAlt: "Contractor reviewing renovation plans on a tablet with a homeowner",
+    imageSrc: "https://img.b2bpic.net/free-photo/man-looking-concentrated-his-tablet_23-2148404385.jpg",
+    imageAlt: "Man looking concentrated at his tablet",
     before: [
       "Evening quote requests waited in email until the crew returned",
       "Missed calls went to voicemail while on active job sites",
@@ -91,8 +91,8 @@ const DEFAULT_STORIES: ScenarioStory[] = [
     headline: "Weekend buyers receive a calm, instant reply while interest is still warm.",
     metricValue: "100%",
     metricLabel: "After-hours inquiries answered",
-    imageSrc: "photo://modern architectural living room luxury real estate showing warm evening interior lighting",
-    imageAlt: "Warm sunlit interior of a modern architectural home prepared for a buyer showing",
+    imageSrc: "https://img.b2bpic.net/free-photo/white-armchair_1048-4543.jpg",
+    imageAlt: "White armchair",
     before: [
       "Saturday portal leads reached five agents at once — and waited",
       "Unqualified inquiries consumed hours of manual back-and-forth",
@@ -115,8 +115,8 @@ const DEFAULT_STORIES: ScenarioStory[] = [
     headline: "Turn late-night social clicks into confirmed appointments with reminders.",
     metricValue: "24/7",
     metricLabel: "Automated booking & reminders",
-    imageSrc: "photo://minimalist luxury spa wellness reception desk warm neutral tones soft lighting",
-    imageAlt: "Minimalist luxury spa and wellness studio reception desk with warm lighting",
+    imageSrc: "https://img.b2bpic.net/free-photo/healthy-spa-concept-flowers-copy-space_23-2148481731.jpg",
+    imageAlt: "Healthy spa concept and flowers copy space",
     before: [
       "Instagram and website clicks arrived after closing with no reply",
       "Front desk spent hours returning voicemails and texting confirmations",
@@ -139,8 +139,8 @@ const DEFAULT_STORIES: ScenarioStory[] = [
     headline: "Give every high-ticket prospect a polished front office from the first click.",
     metricValue: "1 view",
     metricLabel: "Unified CRM & full handoff",
-    imageSrc: "photo://executive advisory meeting sleek modern studio office warm minimalist architecture",
-    imageAlt: "Modern minimalist executive advisory office prepared for a client consultation",
+    imageSrc: "https://img.b2bpic.net/free-photo/man-using-tablet-work-while-his-female-colleagues-are-using-laptop_23-2149330956.jpg",
+    imageAlt: "Man using a tablet to work while his female colleagues are using a laptop",
     before: [
       "High-value inquiries landed in scattered personal inboxes",
       "Prospects repeated their story across forms, emails, and calls",
