@@ -272,7 +272,7 @@ export default function HomePage() {
             {
               title: "Reminders & Reports",
               description: "Automated reminders ensure attendance while performance analytics track overall booking conversions.",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-equipped-computer-lab_23-2149241197.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-equipped-computer-lab_23-2149241197.jpg?_wi=1",
               imageAlt: "Modern and equipped computer lab",
               ui: {
                 kind: "ranked",
@@ -414,7 +414,7 @@ export default function HomePage() {
               text: "Get Started",
               href: "#contact"
             },
-            imageSrc: "https://img.b2bpic.net/free-photo/modern-equipped-computer-lab_23-2149241197.jpg",
+            imageSrc: "https://img.b2bpic.net/free-photo/modern-equipped-computer-lab_23-2149241197.jpg?_wi=2",
             imageAlt: "Modern and equipped computer lab"
           }}
         />
