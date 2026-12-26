@@ -9,6 +9,7 @@ import PricingFluidPlans from "@/components/sections/pricing/PricingFluidPlans";
 import ComparePlansTable from "@/components/sections/pricing/ComparePlansTable";
 import TeamFluidPortraits from "@/components/sections/team/TeamFluidPortraits";
 import FeaturesFluidUseCases from "@/components/sections/features/FeaturesFluidUseCases";
+import ParticleBento from "@/components/showcase/ParticleBento";
 import IntegrationsStack from "@/components/sections/integrations/IntegrationsStack";
 import TestimonialGlassSlider from "@/components/sections/testimonial/TestimonialGlassSlider";
 import FaqStickyAccordion from "@/components/sections/faq/FaqStickyAccordion";
@@ -196,6 +197,52 @@ export default function HomePage() {
                 chartType: "line",
                 action: "View overview"
               }
+            }
+          ]}
+        />
+      </div>
+
+      <div id="pipeline-services" data-webild-section="ParticleBento" data-webild-section-id="ParticleBento-1" data-section="pipeline-services">
+        <ParticleBento
+          label="Connected Pipeline"
+          title="Every service built to work as one pipeline."
+          mutedTitle="as one pipeline."
+          description="From the website that captures interest to the CRM, AI follow-up, and live calendar that book the call."
+          primaryButton={{
+            text: "Request My Free Audit",
+            href: "#contact"
+          }}
+          items={[
+            {
+              title: "Websites & Lead Capture",
+              description: "Conversion-first websites, focused landing pages, and unified form and ad capture built to turn visitors into active inquiries.",
+              tags: ["Web architecture", "Landing pages", "Form & ad capture"],
+              shape: "screen",
+              featured: true
+            },
+            {
+              title: "Unified CRM & Handoff",
+              description: "Every contact, transcript, and pipeline stage synced instantly so your team steps in with full context.",
+              tags: ["Instant CRM sync", "Context handoff"],
+              shape: "database"
+            },
+            {
+              title: "AI Follow-Up & Qualification",
+              description: "Brand-matched replies engage leads after hours, confirm scope and urgency, and keep conversations moving.",
+              tags: ["After-hours reply", "Lead qualification"],
+              shape: "chat"
+            },
+            {
+              title: "Automated Scheduling",
+              description: "Qualified prospects pick a real opening on your live calendar with automated SMS reminders.",
+              tags: ["Live calendar sync", "SMS reminders"],
+              shape: "calendar"
+            },
+            {
+              title: "Conversion Reporting",
+              description: "Clear tracking from first click and paid campaign through booked appointments and show rates.",
+              tags: ["Pipeline visibility", "Show-rate tracking"],
+              shape: "chart"
             }
           ]}
         />
