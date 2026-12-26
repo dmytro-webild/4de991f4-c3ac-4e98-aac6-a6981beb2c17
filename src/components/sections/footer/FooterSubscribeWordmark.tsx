@@ -11,7 +11,7 @@ type FooterSubscribeWordmarkProps = {
   wordmark?: string;
   logoSrc?: string;
   description?: string;
-  subscribe?: { placeholder?: string; button?: string };
+  subscribe?: { label?: string; placeholder?: string; button?: string };
   successText?: string;
   sendingText?: string;
   errorText?: string;
@@ -85,8 +85,14 @@ export default function FooterSubscribeWordmark({
               <p className="font-heading text-[length:var(--text-h3)] font-medium leading-none tracking-[-0.03em]">{brand}</p>
             </a>
             {description && <p className="mt-5 text-balance text-[length:var(--text-body)] leading-[1.55] text-muted-foreground">{description}</p>}
-            <form onSubmit={form.onSubmit} className="mt-6 flex h-11 w-full max-w-[23rem] overflow-hidden rounded-full border border-border bg-card p-1">
+            {subscribe.label && (
+              <p className="mt-6 text-[length:var(--text-small)] font-medium text-foreground">
+                {subscribe.label}
+              </p>
+            )}
+            <form onSubmit={form.onSubmit} className={`${subscribe.label ? "mt-2.5" : "mt-6"} flex h-11 w-full max-w-[23rem] overflow-hidden rounded-full border border-border bg-card p-1`}>
               {form.honeypot}
+              <input type="hidden" name="topic" value="Newsletter signup" />
               <input
                 type="email"
                 name="email"
@@ -96,7 +102,7 @@ export default function FooterSubscribeWordmark({
                 className="min-w-0 flex-1 bg-transparent px-4 text-[length:var(--text-small)] text-foreground outline-none placeholder:text-muted-foreground"
               />
               <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="shrink-0 whitespace-nowrap rounded-full bg-primary px-5 text-[length:var(--text-small)] font-medium text-primary-foreground transition-colors hover:bg-primary/90">
-                {form.sent ? "Sent" : form.sending ? "Sending..." : subscribe.button}
+                {form.sent ? "Subscribed" : form.sending ? "Subscribing..." : subscribe.button}
               </button>
             </form>
             {(form.sent || form.failed || form.sending) && (
