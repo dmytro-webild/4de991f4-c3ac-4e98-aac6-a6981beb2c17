@@ -1,0 +1,146 @@
+import { Outlet } from "react-router-dom";
+import NavbarLoginTab from "@/components/navbars/NavbarLoginTab";
+import FooterSubscribeWordmark from "@/components/sections/footer/FooterSubscribeWordmark";
+
+export default function Layout() {
+  return (
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
+      <header data-webild-section="Header">
+        <NavbarLoginTab
+          brand="NuvaLuxe Collective"
+          navItems={[
+            {
+              name: "How It Works",
+              href: "#process"
+            },
+            {
+              name: "Solutions",
+              href: "#services"
+            },
+            {
+              name: "Offers",
+              href: "#pricing"
+            },
+            {
+              name: "About",
+              href: "#team"
+            },
+            {
+              name: "FAQ",
+              href: "#faq"
+            }
+          ]}
+          primaryButton={{
+            text: "Request My Free Digital Presence Audit",
+            href: "#contact"
+          }}
+          secondaryButton={{
+            text: "See How It Works",
+            href: "#process"
+          }}
+        />
+      </header>
+      <main className="flex-grow" data-button="default" data-card="filled" data-pattern="none">
+        <Outlet />
+      </main>
+      <footer data-webild-section="Footer" id="footer" data-section="footer">
+        <FooterSubscribeWordmark
+          brand="NuvaLuxe Collective"
+          description="Turn your business inquiries into booked appointments with AI follow-up, CRM integration, and automated lead management systems."
+          subscribe={{
+            placeholder: "Enter your work email",
+            button: "Get Audit"
+          }}
+          columns={[
+            {
+              title: "Solutions",
+              links: [
+                {
+                  text: "How It Works",
+                  href: "#process"
+                },
+                {
+                  text: "Capture Inquiries",
+                  href: "#services"
+                },
+                {
+                  text: "Automated Follow-Up",
+                  href: "#services"
+                },
+                {
+                  text: "Book Appointments",
+                  href: "#services"
+                }
+              ]
+            },
+            {
+              title: "Offers",
+              links: [
+                {
+                  text: "Launch Essentials",
+                  href: "#pricing"
+                },
+                {
+                  text: "Growth AI Engine",
+                  href: "#pricing"
+                },
+                {
+                  text: "Dominance System",
+                  href: "#pricing"
+                }
+              ]
+            },
+            {
+              title: "Company",
+              links: [
+                {
+                  text: "About NuvaLuxe",
+                  href: "#hero"
+                },
+                {
+                  text: "Client Success",
+                  href: "#testimonial"
+                },
+                {
+                  text: "Digital Presence Audit",
+                  href: "#contact"
+                },
+                {
+                  text: "Frequently Asked Questions",
+                  href: "#faq"
+                }
+              ]
+            },
+            {
+              title: "Legal",
+              links: [
+                {
+                  text: "Privacy Policy",
+                  href: "#"
+                },
+                {
+                  text: "Terms of Service",
+                  href: "#"
+                }
+              ]
+            }
+          ]}
+          socials={[
+            {
+              text: "LinkedIn",
+              href: "#"
+            },
+            {
+              text: "X / Twitter",
+              href: "#"
+            }
+          ]}
+          copyright="© 2026 NuvaLuxe Collective. All rights reserved."
+          successText="Audit request submitted successfully."
+          sendingText="Sending request..."
+          errorText="Could not submit. Please try again."
+        />
+      </footer>
+    </div>
+  );
+}
