@@ -2,12 +2,16 @@ import { Outlet } from "react-router-dom";
 import NavbarLoginTab from "@/components/navbars/NavbarLoginTab";
 import FooterSubscribeWordmark from "@/components/sections/footer/FooterSubscribeWordmark";
 import AiChatWidget from "@/components/chat/AiChatWidget";
+import AccessibilityWidget from "@/components/accessibility/AccessibilityWidget";
 
 const LOGO_URL = "https://storage.googleapis.com/webild/users/user_3NJIHmRbfE0tq10SMZSbWCMbEzm/uploaded-1798248287175-t06vqccp.png";
 
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="pill" data-card="filled" data-pattern="none">
+      <a href="#main-content" className="a11y-skip-link">
+        Skip to main content
+      </a>
       <header data-webild-section="Header">
         <NavbarLoginTab
           brand="NuvaLuxe Collective"
@@ -44,7 +48,7 @@ export default function Layout() {
           }}
         />
       </header>
-      <main className="flex-grow" data-button="pill" data-card="filled" data-pattern="none">
+      <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none" data-button="pill" data-card="filled" data-pattern="none">
         <Outlet />
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">
@@ -131,6 +135,10 @@ export default function Layout() {
                 {
                   text: "Terms of Service",
                   href: "#"
+                },
+                {
+                  text: "Accessibility",
+                  href: "#accessibility"
                 }
               ]
             }
@@ -151,6 +159,7 @@ export default function Layout() {
           errorText="Could not submit. Please try again."
         />
       </footer>
+      <AccessibilityWidget brand="NuvaLuxe Collective" />
       <AiChatWidget brand="NuvaLuxe Collective" logoSrc={LOGO_URL} />
     </div>
   );
