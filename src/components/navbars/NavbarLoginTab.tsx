@@ -14,6 +14,7 @@ type NavbarLoginTabProps = {
   navItems?: NavItem[];
   primaryButton?: Button;
   secondaryButton?: Button;
+  loginButton?: Button;
   menuText?: string;
   closeText?: string;
 };
@@ -32,9 +33,11 @@ export default function NavbarLoginTab({
   navItems = DEFAULT_ITEMS,
   primaryButton = { text: "Start for free", href: "#pricing" },
   secondaryButton = { text: "Log in", href: "#" },
+  loginButton,
   menuText = "Menu",
   closeText = "Close",
 }: NavbarLoginTabProps) {
+  const isLoginExternal = loginButton ? /^https?:\/\//i.test(loginButton.href) : false;
   const reduce = useReducedMotion();
   const { ease, base } = useKitMotion();
   const [open, setOpen] = useState(false);
@@ -97,7 +100,7 @@ export default function NavbarLoginTab({
                 <li key={`${i}-${item.href}`}>
                   <a
                     href={item.href}
-                    className="rounded-full px-3.5 py-2 text-[length:var(--text-small)] font-normal text-foreground/70 transition-colors duration-200 hover:bg-foreground/[0.045] hover:text-foreground"
+                    className="whitespace-nowrap rounded-full px-3 py-2 text-[length:var(--text-small)] font-normal text-foreground/70 transition-colors duration-200 hover:bg-foreground/[0.045] hover:text-foreground xl:px-3.5"
                   >
                     {item.name}
                   </a>
@@ -107,8 +110,18 @@ export default function NavbarLoginTab({
 
             <div className="flex shrink-0 items-center gap-2">
               {secondaryButton && (
-                <a href={secondaryButton.href} className="hidden px-3 py-2 text-[length:var(--text-small)] font-medium text-foreground/75 transition-colors hover:text-foreground lg:inline-flex">
+                <a href={secondaryButton.href} className="hidden whitespace-nowrap px-3 py-2 text-[length:var(--text-small)] font-medium text-foreground/75 transition-colors hover:text-foreground xl:inline-flex">
                   <p>{secondaryButton.text}</p>
+                </a>
+              )}
+              {loginButton && (
+                <a
+                  href={loginButton.href}
+                  target={isLoginExternal ? "_blank" : undefined}
+                  rel={isLoginExternal ? "noopener noreferrer" : undefined}
+                  className="btn-secondary hidden min-h-[2.35rem] px-4 text-[length:0.8125rem] lg:inline-flex"
+                >
+                  <p>{loginButton.text}</p>
                 </a>
               )}
               {primaryButton && (
@@ -161,7 +174,7 @@ export default function NavbarLoginTab({
                 </li>
               ))}
             </ul>
-            {(primaryButton || secondaryButton) && (
+            {(primaryButton || loginButton || secondaryButton) && (
               <motion.div
                 initial={reduce ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -171,6 +184,17 @@ export default function NavbarLoginTab({
                 {primaryButton && (
                   <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary w-full">
                     <p>{primaryButton.text}</p>
+                  </a>
+                )}
+                {loginButton && (
+                  <a
+                    href={loginButton.href}
+                    target={isLoginExternal ? "_blank" : undefined}
+                    rel={isLoginExternal ? "noopener noreferrer" : undefined}
+                    onClick={() => setOpen(false)}
+                    className="btn-secondary w-full"
+                  >
+                    <p>{loginButton.text}</p>
                   </a>
                 )}
                 {secondaryButton && (
