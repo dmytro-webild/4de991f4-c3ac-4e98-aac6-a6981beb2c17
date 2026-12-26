@@ -342,6 +342,10 @@ export default function HomePage() {
         />
       </div>
 
+      <div id="compare" data-webild-section="ComparePlansTable" data-webild-section-id="ComparePlansTable-1" data-section="compare">
+        <ComparePlansTable />
+      </div>
+
       <div id="pricing" data-webild-section="PricingFluidPlans" data-webild-section-id="PricingFluidPlans-1" data-section="pricing">
         <PricingFluidPlans
           label="Pricing"
@@ -437,10 +441,6 @@ export default function HomePage() {
             }
           ]}
         />
-      </div>
-
-      <div id="compare" data-webild-section="ComparePlansTable" data-webild-section-id="ComparePlansTable-1" data-section="compare">
-        <ComparePlansTable />
       </div>
 
       <div id="contact" data-webild-section="ContactFluidForm" data-webild-section-id="ContactFluidForm-1" data-section="contact">
