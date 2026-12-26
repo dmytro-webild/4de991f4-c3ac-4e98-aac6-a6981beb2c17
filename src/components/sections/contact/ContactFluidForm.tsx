@@ -2,13 +2,19 @@ import { useMemo, useRef, useState, type FormEvent } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { ArrowRight, ChevronDown, Clock, ShieldCheck, Sparkle } from "lucide-react";
+import { ArrowRight, CalendarCheck2, ChevronDown, Clock, ExternalLink, ShieldCheck, Sparkle } from "lucide-react";
 import FluidPanel from "@/components/kit/FluidPanel";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useImageReady, useKitMotion } from "@/components/kit/kitMotion";
 import Media from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
 import { TIME_SLOTS, getLocalTimezoneLabel } from "@/components/chat/chatKnowledge";
+import {
+  CALENDAR_HOST_EMAIL,
+  buildGoogleCalendarEventUrl,
+  formatDisplayDate,
+  getTodayDateInputValue,
+} from "@/utils/googleCalendar";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -37,6 +43,8 @@ type ContactFluidFormProps = {
   status?: Status;
   imageSrc?: string;
   imageAlt?: string;
+  hostEmail?: string;
+  googleMeetUrl?: string;
   ariaLabel?: string;
   className?: string;
 };
@@ -51,25 +59,6 @@ const formatList = (items: string[]) =>
 type RequiredField = "name" | "phone" | "email" | "appointment_date" | "appointment_time";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const getTodayDateInputValue = () => {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-};
-
-const formatDisplayDate = (isoDate: string) => {
-  const parsed = new Date(`${isoDate}T12:00:00`);
-  if (Number.isNaN(parsed.getTime())) return isoDate;
-  return parsed.toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-};
 
 type Avatar = { imageSrc?: string; imageAlt?: string; initials?: string };
 type Calendar = { title?: string; days?: { label: string; date: string }[]; activeDay?: number; slots?: string[]; buttonText?: string; href?: string };
@@ -111,21 +100,45 @@ const ContactFluidForm = ({
   status = {},
   imageSrc,
   imageAlt,
+  hostEmail = CALENDAR_HOST_EMAIL,
+  googleMeetUrl,
   ariaLabel,
   className,
 }: ContactFluidFormProps) => {
   const mediaRef = useRef<HTMLDivElement>(null);
-  const [confirmedSlot, setConfirmedSlot] = useState<{ date: string; time: string } | null>(null);
+  const [confirmedSlot, setConfirmedSlot] = useState<{
+    date: string;
+    time: string;
+    name?: string;
+    email?: string;
+  } | null>(null);
   const [selectedTime, setSelectedTime] = useState("");
   const minDate = useMemo(() => getTodayDateInputValue(), []);
   const timezone = useMemo(() => getLocalTimezoneLabel(), []);
   const form = useSiteForm<Record<string, string>>((fields) => {
     const date = String(fields.appointment_date ?? "").trim();
     const time = String(fields.appointment_time ?? "").trim();
+    const name = String(fields.name ?? "").trim();
+    const email = String(fields.email ?? "").trim();
     if (date && time) {
-      setConfirmedSlot({ date, time });
+      setConfirmedSlot({ date, time, name, email });
     }
   });
+  const confirmedCalendarUrl = useMemo(() => {
+    if (!confirmedSlot) return "";
+    return buildGoogleCalendarEventUrl({
+      title: "Free Digital Presence Audit — NuvaLuxe Collective",
+      date: confirmedSlot.date,
+      time: confirmedSlot.time,
+      durationMinutes: 20,
+      details: `Free Digital Presence Audit requested via nuvaluxecollective.com.${
+        confirmedSlot.name ? `\n\nName: ${confirmedSlot.name}` : ""
+      }${confirmedSlot.email ? `\nEmail: ${confirmedSlot.email}` : ""}`,
+      hostEmail,
+      attendeeEmail: confirmedSlot.email,
+      meetUrl: googleMeetUrl,
+    });
+  }, [confirmedSlot, googleMeetUrl, hostEmail]);
   const [validationError, setValidationError] = useState("");
   const [invalidFields, setInvalidFields] = useState<Partial<Record<RequiredField, boolean>>>({});
   const reduce = Boolean(useReducedMotion());
@@ -356,10 +369,15 @@ const ContactFluidForm = ({
                   </div>
                 </label>
               </div>
-              <p className="flex items-center gap-1.5 text-[length:var(--text-label)] text-muted-foreground">
-                <Clock size={12} aria-hidden="true" className="shrink-0 text-accent" />
-                <span>Times shown in {timezone}</span>
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[length:var(--text-label)] text-muted-foreground">
+                <p className="flex items-center gap-1.5">
+                  <Clock size={12} aria-hidden="true" className="shrink-0 text-accent" />
+                  <span>Times shown in {timezone}</span>
+                </p>
+                <a href="#booking" className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">
+                  Book directly on Google Calendar
+                </a>
+              </div>
             </div>
             <label className="flex flex-1 flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
               {messageLabel}
@@ -371,9 +389,21 @@ const ContactFluidForm = ({
               </p>
             )}
             {form.sent && confirmedSlot && (
-              <p role="status" className="rounded-lg border border-accent/40 bg-accent/10 px-3 py-2 text-[length:var(--text-small)] text-foreground">
-                Requested appointment: <span className="font-medium tabular-nums">{formatDisplayDate(confirmedSlot.date)} at {confirmedSlot.time}</span> ({timezone}).
-              </p>
+              <div role="status" className="flex flex-col gap-2.5 rounded-lg border border-accent/40 bg-accent/10 px-3.5 py-3 text-[length:var(--text-small)] text-foreground">
+                <p>
+                  Requested appointment: <span className="font-medium tabular-nums">{formatDisplayDate(confirmedSlot.date)} at {confirmedSlot.time}</span> ({timezone}).
+                </p>
+                <a
+                  href={confirmedCalendarUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-4 py-2 text-[length:var(--text-label)] font-medium text-background transition-opacity hover:opacity-90"
+                >
+                  <CalendarCheck2 size={14} aria-hidden="true" />
+                  <span>Add to Google Calendar (with Google Meet)</span>
+                  <ExternalLink size={12} aria-hidden="true" />
+                </a>
+              </div>
             )}
             <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary w-full">
               {form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : submitText}
