@@ -1,0 +1,241 @@
+/* Accessibility overrides and skip link styles */
+
+.a11y-skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 120;
+  transform: translateY(-220%);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--deep);
+  color: #ffffff;
+  border: 2px solid var(--accent);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 18px 40px -12px rgba(13, 13, 12, 0.55);
+  transition: transform 0.2s ease;
+}
+
+.a11y-skip-link:focus,
+.a11y-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Text scaling on root so rem-based site typography scales harmoniously */
+html[data-a11y-text="112"] {
+  font-size: 112.5%;
+}
+
+html[data-a11y-text="125"] {
+  font-size: 125%;
+}
+
+html[data-a11y-text="138"] {
+  font-size: 137.5%;
+}
+
+html[data-a11y-text="150"] {
+  font-size: 150%;
+}
+
+/* Prevent horizontal overflow when text is enlarged */
+html[data-a11y-text]:not([data-a11y-text="100"]) body {
+  overflow-x: clip;
+}
+
+/* Line height overrides inside page content */
+html[data-a11y-leading="relaxed"] :is(header, main, footer) :is(p, li, dd, blockquote, label, input, textarea, td, th, summary) {
+  line-height: 1.75 !important;
+}
+
+html[data-a11y-leading="spacious"] :is(header, main, footer) :is(p, li, dd, blockquote, label, input, textarea, td, th, summary) {
+  line-height: 2.05 !important;
+}
+
+/* Letter & word spacing overrides inside page content */
+html[data-a11y-spacing="wide"] :is(header, main, footer) :is(p, li, h1, h2, h3, h4, h5, h6, a, button, span, label, dd, blockquote, td, th) {
+  letter-spacing: 0.045em !important;
+  word-spacing: 0.1em !important;
+}
+
+html[data-a11y-spacing="extra"] :is(header, main, footer) :is(p, li, h1, h2, h3, h4, h5, h6, a, button, span, label, dd, blockquote, td, th) {
+  letter-spacing: 0.09em !important;
+  word-spacing: 0.2em !important;
+}
+
+/* High-legibility font & tracking mode (dyslexia-friendly) */
+html[data-a11y-font="readable"] :is(header, main, footer),
+html[data-a11y-font="readable"] :is(header, main, footer) :is(h1, h2, h3, h4, h5, h6, p, a, button, span, li, label, input, textarea, select) {
+  font-family: "Inter", Arial, Helvetica, sans-serif !important;
+  letter-spacing: 0.025em !important;
+  word-spacing: 0.08em !important;
+}
+
+html[data-a11y-font="readable"] :is(header, main, footer) :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+}
+
+html[data-a11y-font="readable"] :is(header, main, footer) :is(p, li, dd, blockquote) {
+  line-height: 1.7 !important;
+}
+
+/* High Contrast Dark — token override keeps fixed widgets crisp & functional */
+html[data-a11y-contrast="high-dark"] {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #121212;
+  --card-foreground: #ffffff;
+  --popover: #121212;
+  --popover-foreground: #ffffff;
+  --primary: #ffeb3b;
+  --primary-foreground: #000000;
+  --secondary: #1e1e1e;
+  --secondary-foreground: #ffffff;
+  --muted: #1a1a1a;
+  --muted-foreground: #e5e5e5;
+  --accent: #ffeb3b;
+  --accent-foreground: #000000;
+  --deep: #000000;
+  --deep-foreground: #ffffff;
+  --border: #ffffff;
+  --input: #ffffff;
+  --ring: #ffeb3b;
+  color-scheme: dark;
+}
+
+html[data-a11y-contrast="high-dark"] :is(header, main, footer) a:not(.btn-primary):not(.btn-secondary) {
+  color: #ffeb3b;
+}
+
+html[data-a11y-contrast="high-dark"] :is(header, main, footer) :is(.btn-primary, [class*="bg-primary"]) {
+  color: #000000 !important;
+}
+
+/* High Contrast Light — token override keeps fixed widgets crisp & functional */
+html[data-a11y-contrast="high-light"] {
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #f5f5f5;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #eaeaea;
+  --secondary-foreground: #000000;
+  --muted: #ececec;
+  --muted-foreground: #1a1a1a;
+  --accent: #0038b8;
+  --accent-foreground: #ffffff;
+  --deep: #000000;
+  --deep-foreground: #ffffff;
+  --border: #000000;
+  --input: #000000;
+  --ring: #0038b8;
+  color-scheme: light;
+}
+
+html[data-a11y-contrast="high-light"] :is(header, main, footer) a:not(.btn-primary):not(.btn-secondary) {
+  color: #0038b8;
+}
+
+/* Filter-based modes apply to page sections ONLY so position:fixed widgets stay anchored */
+html[data-a11y-contrast="grayscale"] :is(header, main, footer) {
+  filter: grayscale(100%) contrast(1.08);
+}
+
+html[data-a11y-contrast="low-saturation"] :is(header, main, footer) {
+  filter: saturate(32%);
+}
+
+html[data-a11y-contrast="invert"] :is(header, main, footer) {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html[data-a11y-contrast="invert"] :is(header, main, footer) :is(img, video, picture, canvas) {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Highlight & underline links */
+html[data-a11y-links="highlight"] :is(header, main, footer) a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 4px !important;
+  text-decoration-color: var(--accent) !important;
+}
+
+html[data-a11y-contrast="high-light"][data-a11y-links="highlight"] :is(header, main, footer) a {
+  text-decoration-color: #0038b8 !important;
+}
+
+html[data-a11y-contrast="high-dark"][data-a11y-links="highlight"] :is(header, main, footer) a {
+  text-decoration-color: #ffeb3b !important;
+}
+
+/* Highlight headings */
+html[data-a11y-headings="highlight"] main :is(h1, h2, h3, h4, h5, h6) {
+  outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+/* Enhanced keyboard focus visibility (WCAG 2.4.11 / 2.4.13) */
+html[data-a11y-focus="enhanced"] :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(13, 13, 12, 0.28) !important;
+}
+
+html[data-a11y-contrast="high-dark"][data-a11y-focus="enhanced"] :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #ffeb3b !important;
+  box-shadow: 0 0 0 6px #000000 !important;
+}
+
+html[data-a11y-contrast="high-light"][data-a11y-focus="enhanced"] :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #0038b8 !important;
+  box-shadow: 0 0 0 6px #ffffff !important;
+}
+
+/* Pause animations and transitions */
+html[data-a11y-motion="paused"] *,
+html[data-a11y-motion="paused"] *::before,
+html[data-a11y-motion="paused"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  animation-play-state: paused !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* High-visibility large cursor */
+html[data-a11y-cursor="dark"],
+html[data-a11y-cursor="dark"] * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M6 4l24 14.5-10.6 2.1L14.8 31 6 4z' fill='%230d0d0c' stroke='%23ffffff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto !important;
+}
+
+html[data-a11y-cursor="dark"] :is(a, button, [role='button'], [role='tab'], input[type='checkbox'], input[type='radio'], select, summary) {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M6 4l24 14.5-10.6 2.1L14.8 31 6 4z' fill='%23c9a227' stroke='%230d0d0c' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, pointer !important;
+}
+
+html[data-a11y-cursor="light"],
+html[data-a11y-cursor="light"] * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M6 4l24 14.5-10.6 2.1L14.8 31 6 4z' fill='%23ffffff' stroke='%23000000' stroke-width='2.8' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto !important;
+}
+
+html[data-a11y-cursor="light"] :is(a, button, [role='button'], [role='tab'], input[type='checkbox'], input[type='radio'], select, summary) {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M6 4l24 14.5-10.6 2.1L14.8 31 6 4z' fill='%23ffeb3b' stroke='%23000000' stroke-width='2.8' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, pointer !important;
+}
+
+/* Click-to-read hover indicator */
+html[data-a11y-tts-hover="on"] :is(header, main, footer) :is(p, h1, h2, h3, h4, h5, h6, li, blockquote):hover {
+  outline: 2px dashed var(--accent);
+  outline-offset: 4px;
+  cursor: pointer;
+}
