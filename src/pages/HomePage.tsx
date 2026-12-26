@@ -207,63 +207,96 @@ export default function HomePage() {
 
       <div id="pricing" data-webild-section="PricingFluidPlans" data-webild-section-id="PricingFluidPlans-1" data-section="pricing">
         <PricingFluidPlans
-          label="Offers"
-          title="Three tiers. Built around your pipeline."
-          mutedTitle="Built around your pipeline."
-          description="Every engagement begins with your free Digital Presence Audit so we engineer only the systems your team actually needs."
+          label="Pricing"
+          title="Three ways to grow."
+          accentTitle="One smart investment."
+          description="Whether you're getting online or ready to automate the entire customer acquisition process — there's a package built for where your business is today. And where it's going next."
+          footnote="One-time setup fee on every plan. No long-term contracts — cancel anytime. We earn your business every month or you leave."
           items={[
             {
+              badge: "Get Online",
+              subtitle: "Website Essentials",
               name: "Launch",
-              price: "Custom",
-              period: "tailored",
-              description: "Website essentials and clean lead capture for growing local businesses.",
+              price: "$99",
+              period: "/month",
+              setupFee: "One-time setup: $497",
+              description:
+                "Let me be blunt. A Facebook page is not a business asset — it's a lease on somebody else's land they can revoke any time they want. Launch puts a real, findable, trust-building website under your name. The floor every business needs. Not the ceiling. The floor.",
               features: [
-                "Website Essentials",
-                "Inquiry Lead Capture",
-                "Automated Basic Nurture"
+                "Professional Business Website",
+                "Reliable Website Hosting",
+                "Mobile-Optimized Design",
+                "Lead Capture Forms",
+                "Basic Search Engine Optimization",
+                "Basic Website Analytics",
+                "Website Maintenance & Support"
               ],
+              bestFor:
+                "The owner who knows 'get a website' has been on the to-do list for two years. This is how you stop saying that and start being found. Your floor. Start here.",
               button: {
-                text: "Request My Free Audit",
+                text: "Choose Launch",
                 href: "#contact"
               },
-              imageSrc: "https://img.b2bpic.net/free-photo/businesswoman-working-with-project-statistics-preparing-report-team-meeting_1163-3899.jpg",
-              imageAlt: "Businesswoman working with project statistics preparing report at team meeting"
+              icon: "globe"
             },
             {
+              ribbon: "Most Popular — Best Value",
+              badge: "Best Value",
+              subtitle: "AI Appointment Engine",
               name: "Growth",
-              price: "Custom",
-              period: "tailored",
-              description: "CRM integration, AI qualification, and automated follow-up engineered for booked appointments.",
+              price: "$397",
+              period: "/month",
+              setupFee: "One-time setup: $1,497",
+              description:
+                "A website that collects leads and nobody follows up isn't an asset — it's a leak. Every lead that dies in your inbox is money your competitor is depositing right now. Growth is an AI sales assistant that engages, qualifies, and books every lead — in seconds, not days. Plug the leak.",
+              featuresLead: "Everything in Launch, plus:",
               features: [
-                "CRM Integration",
-                "AI Appointment Engine",
-                "Automated Follow-up",
-                "Lead Qualification Rules"
+                "AI Lead Qualification Assistant",
+                "Automated Appointment Scheduling",
+                "Smart Lead Follow-Up (Email & SMS)",
+                "CRM & Sales Pipeline",
+                "Missed-Call Text-Back",
+                "Appointment Reminders",
+                "Lead Reactivation Campaigns",
+                "Review Request Automation",
+                "Conversion Reporting"
               ],
+              bestFor:
+                "The owner who's tired of watching good leads rot in the inbox. Contractors, real estate, salons, auto — anyone who'd rather book appointments than chase them. This is where the money is.",
               button: {
-                text: "Request My Free Audit",
+                text: "Choose Growth",
                 href: "#contact"
               },
-              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-analysing-charts-laptop-start-up-business-meeting-room_482257-5026.jpg",
-              imageAlt: "Young woman analysing charts on laptop in start up business meeting room"
+              featured: true,
+              icon: "sparkles"
             },
             {
+              badge: "Premium",
+              subtitle: "AI Business System",
               name: "Dominance",
-              price: "Custom",
-              period: "tailored",
-              description: "AI receptionist, multi-channel inquiry routing, and executive conversion reporting.",
+              price: "$997",
+              period: "/month",
+              setupFee: "One-time setup: $2,997",
+              description:
+                "When the phone won't stop ringing and the leads won't stop coming, you don't need another tool — you need a front office that never sleeps, never calls in sick, and never lets a deal slip. Dominance puts an AI on every channel: phone, web, and workflow. Built to scale. This is the big one.",
+              featuresLead: "Everything in Growth, plus:",
               features: [
-                "AI Receptionist Routing",
-                "Advanced Lead Qualification",
-                "Full Analytics & Reporting",
-                "Multi-Channel Communication"
+                "24/7 AI Phone Receptionist",
+                "AI Appointment Booking by Phone",
+                "Advanced Lead Routing",
+                "Multi-Step Sales Automations",
+                "Custom AI Agent Workflows",
+                "Custom Integrations",
+                "Advanced Performance Reporting",
+                "Priority Technical Support"
               ],
+              bestFor:
+                "The established business with volume, a team, and complexity that's outgrown spreadsheets and sticky notes. When Growth isn't enough and you need AI answering the phones too. This is the top.",
               button: {
-                text: "Request My Free Audit",
+                text: "Choose Dominance",
                 href: "#contact"
               },
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-with-businessman-patching-something-keyboard-graphics-monitor_482257-32827.jpg",
-              imageAlt: "Close Up with businessman patching something on keyboard. Graphics on the monitor"
+              icon: "crown"
             }
           ]}
         />
