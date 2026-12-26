@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Outfit:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -9,15 +8,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #d4af37;
-  --primary-cta-text: #464543;
-  --secondary-cta: #dbeaff;
-  --secondary-cta-text: #1a1a1a;
-  --background-accent: #d4af37;
+  --primary-cta: #0d0d0c;
+  --primary-cta-text: #fbfaf8;
+  --secondary-cta: #eceae4;
+  --secondary-cta-text: #0d0d0c;
+  --background-accent: #c9a227;
 
-  --background: #fdfbf7;
-  --foreground: #1a1a1a;
-  --card: #f4f2ee;
+  --background: #fbfaf8;
+  --foreground: #0d0d0c;
+  --card: #f2f1ed;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -25,51 +24,51 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #dbeaff;
-  --muted-foreground: #696967;
+  --muted: #eae8e2;
+  --muted-foreground: #66665f;
   --accent: var(--background-accent);
-  --accent-foreground: #131313;
-  --deep: #1a1a1a;
-  --deep-foreground: #aaaaaa;
+  --accent-foreground: #0d0d0c;
+  --deep: #0b0b0a;
+  --deep-foreground: #a3a19a;
   --destructive: #f87171;
   --destructive-foreground: #0c0c0e;
-  --border: #e0dfdb;
-  --input: #e0dfdb;
+  --border: #e2e0d9;
+  --input: #e2e0d9;
   --ring: var(--primary-cta);
 
-  --font-heading: "Instrument Serif", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Outfit", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-label: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-accent: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-accent: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --heading-weight: 500;
-  --heading-tracking: -0.04em;
-  --heading-leading: 1.06;
-  --text-display: clamp(2.75rem, 1.9rem + 3.6vw, 5rem);
-  --text-h1: clamp(2.125rem, 1.6rem + 2.2vw, 3.75rem);
-  --text-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
-  --text-h3: clamp(1.125rem, 1.06rem + 0.3vw, 1.375rem);
-  --text-body-lg: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --heading-tracking: -0.045em;
+  --heading-leading: 1.03;
+  --text-display: clamp(2.85rem, 1.95rem + 3.8vw, 5.25rem);
+  --text-h1: clamp(2.25rem, 1.6rem + 2.5vw, 4rem);
+  --text-h2: clamp(1.625rem, 1.35rem + 1vw, 2.35rem);
+  --text-h3: clamp(1.125rem, 1.05rem + 0.35vw, 1.4rem);
+  --text-body-lg: clamp(1rem, 0.96rem + 0.22vw, 1.15rem);
   --text-body: 0.9375rem;
   --text-small: 0.875rem;
-  --text-label: 0.8125rem;
-  --label-tracking: 0em;
+  --text-label: 0.75rem;
+  --label-tracking: 0.01em;
   --label-case: none;
 
-  --gutter: clamp(1rem, 0.4rem + 2.2vw, 2.5rem);
-  --max-w: 1280px;
+  --gutter: clamp(1.25rem, 0.5rem + 2.4vw, 3rem);
+  --max-w: 1320px;
   --container: min(100% - 2 * var(--gutter), var(--max-w));
-  --section-space: clamp(4.5rem, 3.4rem + 4vw, 8rem);
-  --gap: clamp(0.75rem, 0.6rem + 0.5vw, 1.125rem);
+  --section-space: clamp(5rem, 3.6rem + 4.5vw, 9rem);
+  --gap: clamp(0.875rem, 0.65rem + 0.6vw, 1.25rem);
   --grid-columns: 12;
 
-  --radius: 0.75rem;
-  --radius-card: 1rem;
-  --radius-button: 0.625rem;
-  --radius-image: 0.875rem;
+  --radius: 0.875rem;
+  --radius-card: 1.25rem;
+  --radius-button: 999px;
+  --radius-image: 1rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 0.3s;
+  --dur-fast: 0.28s;
   --dur-base: 0.65s;
   --dur-slow: 1.05s;
   --reveal-distance: 1.5rem;
@@ -128,14 +127,16 @@
     margin: 0;
     background-color: var(--background);
     color: var(--foreground);
-    font-family: "Outfit", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: var(--font-body);
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Instrument Serif", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: var(--font-heading);
     font-weight: var(--heading-weight);
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);
@@ -149,19 +150,21 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0 1.25rem;
+    min-height: 2.85rem;
+    padding: 0 1.4rem;
     border-radius: var(--radius-button);
     font-family: var(--font-body);
     font-size: var(--text-small);
     font-weight: 500;
+    letter-spacing: -0.01em;
     line-height: 1.2;
     white-space: nowrap;
     cursor: pointer;
     transition:
       background-color var(--dur-fast) var(--ease-out),
       color var(--dur-fast) var(--ease-out),
-      border-color var(--dur-fast) var(--ease-out);
+      border-color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
   }
 
   .btn-primary {
@@ -172,7 +175,8 @@
 
   .btn-primary:hover,
   .btn-primary:focus-visible {
-    background: color-mix(in srgb, var(--primary) 88%, var(--background));
+    background: color-mix(in srgb, var(--primary) 86%, var(--background));
+    transform: translateY(-1px);
     outline: none;
   }
 
@@ -184,7 +188,8 @@
 
   .btn-secondary:hover,
   .btn-secondary:focus-visible {
-    background: color-mix(in srgb, var(--foreground) 7%, var(--secondary));
+    background: color-mix(in srgb, var(--foreground) 8%, var(--secondary));
+    transform: translateY(-1px);
     outline: none;
   }
 

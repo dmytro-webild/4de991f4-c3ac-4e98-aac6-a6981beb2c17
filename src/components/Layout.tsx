@@ -4,7 +4,7 @@ import FooterSubscribeWordmark from "@/components/sections/footer/FooterSubscrib
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="pill" data-card="filled" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarLoginTab
           brand="NuvaLuxe Collective"
@@ -40,12 +40,13 @@ export default function Layout() {
           }}
         />
       </header>
-      <main className="flex-grow" data-button="default" data-card="filled" data-pattern="none">
+      <main className="flex-grow" data-button="pill" data-card="filled" data-pattern="none">
         <Outlet />
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterSubscribeWordmark
           brand="NuvaLuxe Collective"
+          wordmark="NuvaLuxe"
           description="Turn your business inquiries into booked appointments with AI follow-up, CRM integration, and automated lead management systems."
           subscribe={{
             placeholder: "Enter your work email",
