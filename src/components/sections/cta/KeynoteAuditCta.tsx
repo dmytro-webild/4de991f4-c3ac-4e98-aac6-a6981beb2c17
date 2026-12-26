@@ -96,6 +96,16 @@ export default function KeynoteAuditCta({
             <span>{secondaryButton.text}</span>
           </a>
         </motion.div>
+
+        <motion.p
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: base * 0.9, ease, delay: 0.3 }}
+          className="mt-6 text-[length:var(--text-label)] text-white/55"
+        >
+          No long-term contracts · Practical roadmap · Zero high-pressure pitch
+        </motion.p>
       </div>
     </section>
   );

@@ -433,7 +433,15 @@ export default function PricingFluidPlans({
 
         {/* Reassurance Footnote */}
         {footnote && (
-          <motion.div {...rise(0.18)} className="mt-10 flex justify-center">
+          <motion.div {...rise(0.18)} className="mt-10 flex flex-col items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[length:var(--text-small)] text-white/75">
+              {["No long-term contracts", "Live in days, not months", "Full CRM & calendar ownership"].map((point) => (
+                <span key={point} className="inline-flex items-center gap-2">
+                  <Check size={14} className="text-accent" strokeWidth={2.5} aria-hidden="true" />
+                  <span>{point}</span>
+                </span>
+              ))}
+            </div>
             <div className="inline-flex max-w-[46rem] items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-5 py-2.5 text-center backdrop-blur-sm">
               <ShieldCheck size={15} className="shrink-0 text-accent" aria-hidden="true" />
               <p className="text-[length:var(--text-small)] leading-[1.5] text-white/70">{footnote}</p>

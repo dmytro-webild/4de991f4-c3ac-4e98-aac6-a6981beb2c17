@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { Sparkle } from "lucide-react";
+import { ArrowRight, Sparkle } from "lucide-react";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
@@ -130,6 +130,25 @@ export default function SpeedCostStats({
           <p className="relative mx-auto mt-2.5 max-w-[34rem] text-[length:var(--text-small)] leading-[1.6] text-white/75">
             {calloutBody}
           </p>
+          <div className="relative mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#contact"
+              className="group inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-full bg-accent px-5 text-[length:var(--text-small)] font-medium text-accent-foreground transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105"
+            >
+              <span>See Where Your Leads Leak</span>
+              <ArrowRight
+                aria-hidden="true"
+                size={14}
+                className="transition-transform duration-300 group-hover:translate-x-0.5"
+              />
+            </a>
+            <a
+              href="#stories"
+              className="inline-flex min-h-[2.75rem] items-center justify-center rounded-full border border-white/20 bg-white/[0.06] px-5 text-[length:var(--text-small)] font-medium text-white transition-colors hover:border-white/40 hover:bg-white/12"
+            >
+              <span>Explore Outcomes</span>
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>
