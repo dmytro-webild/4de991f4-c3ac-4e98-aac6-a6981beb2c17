@@ -14,6 +14,8 @@ export default function HomePage() {
     <>
       <div id="hero" data-webild-section="HeroKeynoteShowcase" data-webild-section-id="HeroKeynoteShowcase-1" data-section="hero">
         <HeroKeynoteShowcase
+          brand="NuvaLuxe Collective"
+          logoSrc="https://storage.googleapis.com/webild/users/user_3NJIHmRbfE0tq10SMZSbWCMbEzm/uploaded-1798248287175-t06vqccp.png"
           tag="AI Marketing & Sales Systems"
           title="Give every inquiry a clear path"
           mutedTitle="to a booked appointment."
