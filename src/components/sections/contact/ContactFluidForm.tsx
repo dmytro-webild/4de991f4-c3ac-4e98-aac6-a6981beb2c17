@@ -1,13 +1,14 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { ArrowRight, ShieldCheck, Sparkle } from "lucide-react";
+import { ArrowRight, ChevronDown, Clock, ShieldCheck, Sparkle } from "lucide-react";
 import FluidPanel from "@/components/kit/FluidPanel";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useImageReady, useKitMotion } from "@/components/kit/kitMotion";
 import Media from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
+import { TIME_SLOTS, getLocalTimezoneLabel } from "@/components/chat/chatKnowledge";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -19,6 +20,9 @@ type ContactFluidFormProps = {
   phoneLabel?: string;
   emailLabel?: string;
   companyLabel?: string;
+  appointmentDateLabel?: string;
+  appointmentTimeLabel?: string;
+  appointmentTimePlaceholder?: string;
   messageLabel?: string;
   placeholders?: { name?: string; phone?: string; email?: string; company?: string; message?: string };
   submitText?: string;
@@ -44,9 +48,28 @@ const formatList = (items: string[]) =>
       ? `${items[0]} and ${items[1]}`
       : `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
 
-type RequiredField = "name" | "phone" | "email";
+type RequiredField = "name" | "phone" | "email" | "appointment_date" | "appointment_time";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const getTodayDateInputValue = () => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
+const formatDisplayDate = (isoDate: string) => {
+  const parsed = new Date(`${isoDate}T12:00:00`);
+  if (Number.isNaN(parsed.getTime())) return isoDate;
+  return parsed.toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+};
 
 type Avatar = { imageSrc?: string; imageAlt?: string; initials?: string };
 type Calendar = { title?: string; days?: { label: string; date: string }[]; activeDay?: number; slots?: string[]; buttonText?: string; href?: string };
@@ -71,6 +94,9 @@ const ContactFluidForm = ({
   phoneLabel = "Phone number",
   emailLabel = "Work email",
   companyLabel = "Company",
+  appointmentDateLabel = "Appointment date",
+  appointmentTimeLabel = "Appointment time",
+  appointmentTimePlaceholder = "Select a time",
   messageLabel = "Message",
   placeholders,
   submitText = "Send message",
@@ -89,7 +115,17 @@ const ContactFluidForm = ({
   className,
 }: ContactFluidFormProps) => {
   const mediaRef = useRef<HTMLDivElement>(null);
-  const form = useSiteForm();
+  const [confirmedSlot, setConfirmedSlot] = useState<{ date: string; time: string } | null>(null);
+  const [selectedTime, setSelectedTime] = useState("");
+  const minDate = useMemo(() => getTodayDateInputValue(), []);
+  const timezone = useMemo(() => getLocalTimezoneLabel(), []);
+  const form = useSiteForm<Record<string, string>>((fields) => {
+    const date = String(fields.appointment_date ?? "").trim();
+    const time = String(fields.appointment_time ?? "").trim();
+    if (date && time) {
+      setConfirmedSlot({ date, time });
+    }
+  });
   const [validationError, setValidationError] = useState("");
   const [invalidFields, setInvalidFields] = useState<Partial<Record<RequiredField, boolean>>>({});
   const reduce = Boolean(useReducedMotion());
@@ -122,7 +158,10 @@ const ContactFluidForm = ({
     const name = String(data.get("name") ?? "").trim();
     const phone = String(data.get("phone") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
+    const appointmentDate = String(data.get("appointment_date") ?? "").trim();
+    const appointmentTime = String(data.get("appointment_time") ?? "").trim();
     const phoneDigits = phone.replace(/\D/g, "");
+    const today = getTodayDateInputValue();
 
     const nextInvalid: Partial<Record<RequiredField, boolean>> = {};
     const missing: string[] = [];
@@ -146,13 +185,24 @@ const ContactFluidForm = ({
       nextInvalid.email = true;
       malformed.push(emailLabel);
     }
+    if (!appointmentDate) {
+      nextInvalid.appointment_date = true;
+      missing.push(appointmentDateLabel);
+    } else if (appointmentDate < today) {
+      nextInvalid.appointment_date = true;
+      malformed.push(`${appointmentDateLabel} (today or later)`);
+    }
+    if (!appointmentTime) {
+      nextInvalid.appointment_time = true;
+      missing.push(appointmentTimeLabel);
+    }
 
     if (missing.length > 0 || malformed.length > 0) {
       event.preventDefault();
       setInvalidFields(nextInvalid);
       const parts: string[] = [];
-      if (missing.length > 0) parts.push(`Please provide your ${formatList(missing)}`);
-      if (malformed.length > 0) parts.push(`enter a valid ${formatList(malformed)}`);
+      if (missing.length > 0) parts.push(`Please select or enter your ${formatList(missing)}`);
+      if (malformed.length > 0) parts.push(`provide a valid ${formatList(malformed)}`);
       setValidationError(
         parts.length === 2
           ? `${parts[0]} and ${parts[1]} to submit this request.`
@@ -160,7 +210,9 @@ const ContactFluidForm = ({
             ? `${parts[0]} to submit this request.`
             : `Please ${parts[0]}.`,
       );
-      const firstKey = (["name", "phone", "email"] as RequiredField[]).find((k) => nextInvalid[k]);
+      const firstKey = (["name", "phone", "email", "appointment_date", "appointment_time"] as RequiredField[]).find(
+        (k) => nextInvalid[k],
+      );
       const target = firstKey ? formEl.elements.namedItem(firstKey) : null;
       if (target instanceof HTMLElement) target.focus();
       return;
@@ -192,6 +244,7 @@ const ContactFluidForm = ({
         <div className="mt-[clamp(2rem,4vw,3.5rem)] grid gap-[var(--gap)] lg:grid-cols-2">
           <motion.form {...rise(0.1)} onSubmit={handleSubmit} noValidate className="kit-card flex flex-col gap-5 p-6">
             {form.honeypot}
+            <input type="hidden" name="timezone" value={timezone} />
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="flex flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
                 <span>
@@ -248,6 +301,66 @@ const ContactFluidForm = ({
                 <input type="text" name="company" autoComplete="organization" placeholder={placeholders?.company ?? "Your company"} className={inputClass()} />
               </label>
             </div>
+            <div className="flex flex-col gap-2">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="flex flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
+                  <span>
+                    {appointmentDateLabel} <span aria-hidden="true" className="text-accent">*</span>
+                  </span>
+                  <input
+                    type="date"
+                    name="appointment_date"
+                    min={minDate}
+                    required
+                    aria-required="true"
+                    aria-invalid={invalidFields.appointment_date || undefined}
+                    onChange={() => clearFieldError("appointment_date")}
+                    className={cn(inputClass(invalidFields.appointment_date), "tabular-nums [color-scheme:light]")}
+                  />
+                </label>
+                <label className="flex flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
+                  <span>
+                    {appointmentTimeLabel} <span aria-hidden="true" className="text-accent">*</span>
+                  </span>
+                  <div className="relative">
+                    <select
+                      name="appointment_time"
+                      value={selectedTime}
+                      required
+                      aria-required="true"
+                      aria-invalid={invalidFields.appointment_time || undefined}
+                      onChange={(e) => {
+                        setSelectedTime(e.target.value);
+                        clearFieldError("appointment_time");
+                      }}
+                      className={cn(
+                        inputClass(invalidFields.appointment_time),
+                        "appearance-none pr-9 tabular-nums",
+                        !selectedTime && "text-muted-foreground",
+                      )}
+                    >
+                      <option value="" disabled>
+                        {appointmentTimePlaceholder}
+                      </option>
+                      {TIME_SLOTS.map((slot) => (
+                        <option key={slot} value={slot} className="text-foreground">
+                          {slot}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      size={16}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                    />
+                  </div>
+                </label>
+              </div>
+              <p className="flex items-center gap-1.5 text-[length:var(--text-label)] text-muted-foreground">
+                <Clock size={12} aria-hidden="true" className="shrink-0 text-accent" />
+                <span>Times shown in {timezone}</span>
+              </p>
+            </div>
             <label className="flex flex-1 flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
               {messageLabel}
               <textarea name="message" rows={5} placeholder={placeholders?.message ?? "Tell us a little about your team"} className="min-h-32 w-full flex-1 resize-none rounded-lg border border-border bg-background px-3 py-3 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none" />
@@ -255,6 +368,11 @@ const ContactFluidForm = ({
             {validationError && (
               <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-[length:var(--text-small)] text-foreground">
                 {validationError}
+              </p>
+            )}
+            {form.sent && confirmedSlot && (
+              <p role="status" className="rounded-lg border border-accent/40 bg-accent/10 px-3 py-2 text-[length:var(--text-small)] text-foreground">
+                Requested appointment: <span className="font-medium tabular-nums">{formatDisplayDate(confirmedSlot.date)} at {confirmedSlot.time}</span> ({timezone}).
               </p>
             )}
             <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary w-full">
