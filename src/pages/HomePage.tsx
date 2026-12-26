@@ -260,10 +260,11 @@ export default function HomePage() {
           description="One focused collective combining conversion design, automation engineering, and CRM architecture."
           items={[
             {
-              name: "Luke Price",
-              role: "Co-Founder & Lead Strategist",
-              imageSrc: "https://img.b2bpic.net/free-photo/serious-focused-bearded-man-strict-suit-is-typing-text-laptop_549566-671.jpg",
-              imageAlt: "Serious focused bearded man in a strict suit is typing text on a laptop."
+              name: "Chris Montiel",
+              role: "Founder & Lead Strategist",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NJIHmRbfE0tq10SMZSbWCMbEzm/uploaded-1798256579796-ek68jwvz.jpg",
+              imageAlt: "Portrait of Chris Montiel, Founder and Lead Strategist at NuvaLuxe Collective",
+              imageClassName: "saturate-[0.58] sepia-[0.09] brightness-[0.97] contrast-[1.02]"
             },
             {
               name: "Priya Turner",
@@ -533,9 +534,9 @@ export default function HomePage() {
           }}
           avatars={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/affectionate-man-working-his-computer_329181-10275.jpg",
-              imageAlt: "Strategist reviewing client pipeline on computer",
-              initials: "LP"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NJIHmRbfE0tq10SMZSbWCMbEzm/uploaded-1798256579796-ek68jwvz.jpg",
+              imageAlt: "Portrait of Chris Montiel, Founder and Lead Strategist at NuvaLuxe Collective",
+              initials: "CM"
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-portrait-stylish-modern-female-model-is-typing-laptop-stylish-office_291650-2452.jpg",
