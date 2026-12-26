@@ -205,107 +205,6 @@ export default function HomePage() {
         <IntegrationsStack />
       </div>
 
-      <div id="pricing" data-webild-section="PricingFluidPlans" data-webild-section-id="PricingFluidPlans-1" data-section="pricing">
-        <PricingFluidPlans
-          label="Pricing"
-          title="Three ways to grow."
-          accentTitle="One smart investment."
-          description="Whether you're getting online or ready to automate the entire customer acquisition process — there's a package built for where your business is today. And where it's going next."
-          footnote="One-time setup fee on every plan. No long-term contracts — cancel anytime. We earn your business every month or you leave."
-          items={[
-            {
-              badge: "Get Online",
-              subtitle: "Website Essentials",
-              name: "Launch",
-              price: "$99",
-              period: "/month",
-              setupFee: "One-time setup: $497",
-              description:
-                "Let me be blunt. A Facebook page is not a business asset — it's a lease on somebody else's land they can revoke any time they want. Launch puts a real, findable, trust-building website under your name. The floor every business needs. Not the ceiling. The floor.",
-              features: [
-                "Professional Business Website",
-                "Reliable Website Hosting",
-                "Mobile-Optimized Design",
-                "Lead Capture Forms",
-                "Basic Search Engine Optimization",
-                "Basic Website Analytics",
-                "Website Maintenance & Support"
-              ],
-              bestFor:
-                "The owner who knows 'get a website' has been on the to-do list for two years. This is how you stop saying that and start being found. Your floor. Start here.",
-              button: {
-                text: "Choose Launch",
-                href: "#contact"
-              },
-              icon: "globe"
-            },
-            {
-              ribbon: "Most Popular — Best Value",
-              badge: "Best Value",
-              subtitle: "AI Appointment Engine",
-              name: "Growth",
-              price: "$397",
-              period: "/month",
-              setupFee: "One-time setup: $1,497",
-              description:
-                "A website that collects leads and nobody follows up isn't an asset — it's a leak. Every lead that dies in your inbox is money your competitor is depositing right now. Growth is an AI sales assistant that engages, qualifies, and books every lead — in seconds, not days. Plug the leak.",
-              featuresLead: "Everything in Launch, plus:",
-              features: [
-                "AI Lead Qualification Assistant",
-                "Automated Appointment Scheduling",
-                "Smart Lead Follow-Up (Email & SMS)",
-                "CRM & Sales Pipeline",
-                "Missed-Call Text-Back",
-                "Appointment Reminders",
-                "Lead Reactivation Campaigns",
-                "Review Request Automation",
-                "Conversion Reporting"
-              ],
-              bestFor:
-                "The owner who's tired of watching good leads rot in the inbox. Contractors, real estate, salons, auto — anyone who'd rather book appointments than chase them. This is where the money is.",
-              button: {
-                text: "Choose Growth",
-                href: "#contact"
-              },
-              featured: true,
-              icon: "sparkles"
-            },
-            {
-              badge: "Premium",
-              subtitle: "AI Business System",
-              name: "Dominance",
-              price: "$997",
-              period: "/month",
-              setupFee: "One-time setup: $2,997",
-              description:
-                "When the phone won't stop ringing and the leads won't stop coming, you don't need another tool — you need a front office that never sleeps, never calls in sick, and never lets a deal slip. Dominance puts an AI on every channel: phone, web, and workflow. Built to scale. This is the big one.",
-              featuresLead: "Everything in Growth, plus:",
-              features: [
-                "24/7 AI Phone Receptionist",
-                "AI Appointment Booking by Phone",
-                "Advanced Lead Routing",
-                "Multi-Step Sales Automations",
-                "Custom AI Agent Workflows",
-                "Custom Integrations",
-                "Advanced Performance Reporting",
-                "Priority Technical Support"
-              ],
-              bestFor:
-                "The established business with volume, a team, and complexity that's outgrown spreadsheets and sticky notes. When Growth isn't enough and you need AI answering the phones too. This is the top.",
-              button: {
-                text: "Choose Dominance",
-                href: "#contact"
-              },
-              icon: "crown"
-            }
-          ]}
-        />
-      </div>
-
-      <div id="compare" data-webild-section="ComparePlansTable" data-webild-section-id="ComparePlansTable-1" data-section="compare">
-        <ComparePlansTable />
-      </div>
-
       <div id="team" data-webild-section="TeamFluidPortraits" data-webild-section-id="TeamFluidPortraits-1" data-section="team">
         <TeamFluidPortraits
           label="Our Specialists"
@@ -441,6 +340,107 @@ export default function HomePage() {
             imageAlt: "Analytics Plan Strategy Insight Concept"
           }}
         />
+      </div>
+
+      <div id="pricing" data-webild-section="PricingFluidPlans" data-webild-section-id="PricingFluidPlans-1" data-section="pricing">
+        <PricingFluidPlans
+          label="Pricing"
+          title="Three ways to grow."
+          accentTitle="One smart investment."
+          description="Whether you're getting online or ready to automate the entire customer acquisition process — there's a package built for where your business is today. And where it's going next."
+          footnote="One-time setup fee on every plan. No long-term contracts — cancel anytime. We earn your business every month or you leave."
+          items={[
+            {
+              badge: "Get Online",
+              subtitle: "Website Essentials",
+              name: "Launch",
+              price: "$99",
+              period: "/month",
+              setupFee: "One-time setup: $497",
+              description:
+                "Let me be blunt. A Facebook page is not a business asset — it's a lease on somebody else's land they can revoke any time they want. Launch puts a real, findable, trust-building website under your name. The floor every business needs. Not the ceiling. The floor.",
+              features: [
+                "Professional Business Website",
+                "Reliable Website Hosting",
+                "Mobile-Optimized Design",
+                "Lead Capture Forms",
+                "Basic Search Engine Optimization",
+                "Basic Website Analytics",
+                "Website Maintenance & Support"
+              ],
+              bestFor:
+                "The owner who knows 'get a website' has been on the to-do list for two years. This is how you stop saying that and start being found. Your floor. Start here.",
+              button: {
+                text: "Choose Launch",
+                href: "#contact"
+              },
+              icon: "globe"
+            },
+            {
+              ribbon: "Most Popular — Best Value",
+              badge: "Best Value",
+              subtitle: "AI Appointment Engine",
+              name: "Growth",
+              price: "$397",
+              period: "/month",
+              setupFee: "One-time setup: $1,497",
+              description:
+                "A website that collects leads and nobody follows up isn't an asset — it's a leak. Every lead that dies in your inbox is money your competitor is depositing right now. Growth is an AI sales assistant that engages, qualifies, and books every lead — in seconds, not days. Plug the leak.",
+              featuresLead: "Everything in Launch, plus:",
+              features: [
+                "AI Lead Qualification Assistant",
+                "Automated Appointment Scheduling",
+                "Smart Lead Follow-Up (Email & SMS)",
+                "CRM & Sales Pipeline",
+                "Missed-Call Text-Back",
+                "Appointment Reminders",
+                "Lead Reactivation Campaigns",
+                "Review Request Automation",
+                "Conversion Reporting"
+              ],
+              bestFor:
+                "The owner who's tired of watching good leads rot in the inbox. Contractors, real estate, salons, auto — anyone who'd rather book appointments than chase them. This is where the money is.",
+              button: {
+                text: "Choose Growth",
+                href: "#contact"
+              },
+              featured: true,
+              icon: "sparkles"
+            },
+            {
+              badge: "Premium",
+              subtitle: "AI Business System",
+              name: "Dominance",
+              price: "$997",
+              period: "/month",
+              setupFee: "One-time setup: $2,997",
+              description:
+                "When the phone won't stop ringing and the leads won't stop coming, you don't need another tool — you need a front office that never sleeps, never calls in sick, and never lets a deal slip. Dominance puts an AI on every channel: phone, web, and workflow. Built to scale. This is the big one.",
+              featuresLead: "Everything in Growth, plus:",
+              features: [
+                "24/7 AI Phone Receptionist",
+                "AI Appointment Booking by Phone",
+                "Advanced Lead Routing",
+                "Multi-Step Sales Automations",
+                "Custom AI Agent Workflows",
+                "Custom Integrations",
+                "Advanced Performance Reporting",
+                "Priority Technical Support"
+              ],
+              bestFor:
+                "The established business with volume, a team, and complexity that's outgrown spreadsheets and sticky notes. When Growth isn't enough and you need AI answering the phones too. This is the top.",
+              button: {
+                text: "Choose Dominance",
+                href: "#contact"
+              },
+              icon: "crown"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="compare" data-webild-section="ComparePlansTable" data-webild-section-id="ComparePlansTable-1" data-section="compare">
+        <ComparePlansTable />
       </div>
 
       <div id="contact" data-webild-section="ContactFluidForm" data-webild-section-id="ContactFluidForm-1" data-section="contact">
