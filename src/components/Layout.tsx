@@ -46,6 +46,10 @@ export default function Layout() {
             text: "See How It Works",
             href: "#how-it-works"
           }}
+          loginButton={{
+            text: "Login",
+            href: "https://app.nuvaluxecollective.com"
+          }}
         />
       </header>
       <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none" data-button="pill" data-card="filled" data-pattern="none">
