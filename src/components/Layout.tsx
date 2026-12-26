@@ -14,7 +14,7 @@ export default function Layout() {
           navItems={[
             {
               name: "How It Works",
-              href: "#process"
+              href: "#how-it-works"
             },
             {
               name: "Solutions",
@@ -39,7 +39,7 @@ export default function Layout() {
           }}
           secondaryButton={{
             text: "See How It Works",
-            href: "#process"
+            href: "#how-it-works"
           }}
         />
       </header>
@@ -62,7 +62,7 @@ export default function Layout() {
               links: [
                 {
                   text: "How It Works",
-                  href: "#process"
+                  href: "#how-it-works"
                 },
                 {
                   text: "Capture Inquiries",
@@ -92,6 +92,10 @@ export default function Layout() {
                 {
                   text: "Dominance System",
                   href: "#pricing"
+                },
+                {
+                  text: "Compare Plans",
+                  href: "#compare"
                 }
               ]
             },

@@ -71,7 +71,7 @@ export default function HeroKeynoteShowcase({
   mutedTitle = "to a booked appointment.",
   description = "NuvaLuxe Collective builds websites and AI follow-up systems that capture inquiries, respond after hours, and help your team book appointments.",
   primaryButton = { text: "Request My Free Digital Presence Audit", href: "#contact" },
-  secondaryButton = { text: "See How It Works", href: "#process" },
+  secondaryButton = { text: "See How It Works", href: "#how-it-works" },
   introDelay = 0,
   className = "",
 }: HeroKeynoteShowcaseProps) {

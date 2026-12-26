@@ -17,7 +17,7 @@ export default function KeynoteAuditCta({
   title = "Don’t let tonight’s inquiry wait until morning.",
   description = "We review your website, after-hours response path, CRM handoff, and booking flow — then show you exactly where leads slip through.",
   primaryButton = { text: "Request My Free Digital Presence Audit", href: "#contact" },
-  secondaryButton = { text: "Replay the 8:47 p.m. demo", href: "#process" },
+  secondaryButton = { text: "Replay the 8:47 p.m. demo", href: "#how-it-works" },
   className = "",
 }: KeynoteAuditCtaProps) {
   const reduce = useReducedMotion();

@@ -19,7 +19,7 @@ type NavbarLoginTabProps = {
 };
 
 const DEFAULT_ITEMS: NavItem[] = [
-  { name: "Features", href: "#process" },
+  { name: "Features", href: "#how-it-works" },
   { name: "Use cases", href: "#services" },
   { name: "Pricing", href: "#pricing" },
   { name: "Demo", href: "#contact" },

@@ -1,9 +1,15 @@
 import HeroKeynoteShowcase from "@/components/sections/hero/HeroKeynoteShowcase";
+import IndustriesTicker from "@/components/sections/marquee/IndustriesTicker";
 import KeynoteManifesto from "@/components/sections/manifesto/KeynoteManifesto";
+import SpeedCostStats from "@/components/sections/stats/SpeedCostStats";
 import SignatureDemo847 from "@/components/sections/demo/SignatureDemo847";
+import HowItWorksSteps from "@/components/sections/process/HowItWorksSteps";
+import SystemCapabilities from "@/components/sections/features/SystemCapabilities";
 import PricingFluidPlans from "@/components/sections/pricing/PricingFluidPlans";
+import ComparePlansTable from "@/components/sections/pricing/ComparePlansTable";
 import TeamFluidPortraits from "@/components/sections/team/TeamFluidPortraits";
 import FeaturesFluidUseCases from "@/components/sections/features/FeaturesFluidUseCases";
+import IntegrationsStack from "@/components/sections/integrations/IntegrationsStack";
 import TestimonialGlassSlider from "@/components/sections/testimonial/TestimonialGlassSlider";
 import FaqStickyAccordion from "@/components/sections/faq/FaqStickyAccordion";
 import ContactFluidForm from "@/components/sections/contact/ContactFluidForm";
@@ -26,10 +32,14 @@ export default function HomePage() {
           }}
           secondaryButton={{
             text: "See How It Works",
-            href: "#process"
+            href: "#how-it-works"
           }}
           introDelay={0}
         />
+      </div>
+
+      <div id="industries" data-webild-section="IndustriesTicker" data-webild-section-id="IndustriesTicker-1" data-section="industries">
+        <IndustriesTicker />
       </div>
 
       <div id="manifesto" data-webild-section="KeynoteManifesto" data-webild-section-id="KeynoteManifesto-1" data-section="manifesto">
@@ -44,6 +54,10 @@ export default function HomePage() {
         />
       </div>
 
+      <div id="cost-of-speed" data-webild-section="SpeedCostStats" data-webild-section-id="SpeedCostStats-1" data-section="cost-of-speed">
+        <SpeedCostStats />
+      </div>
+
       <div id="process" data-webild-section="SignatureDemo847" data-webild-section-id="SignatureDemo847-1" data-section="process">
         <SignatureDemo847
           tag="Illustrative workflow"
@@ -53,6 +67,14 @@ export default function HomePage() {
           ctaText="Request My Free Digital Presence Audit"
           ctaHref="#contact"
         />
+      </div>
+
+      <div id="how-it-works" data-webild-section="HowItWorksSteps" data-webild-section-id="HowItWorksSteps-1" data-section="how-it-works">
+        <HowItWorksSteps />
+      </div>
+
+      <div id="capabilities" data-webild-section="SystemCapabilities" data-webild-section-id="SystemCapabilities-1" data-section="capabilities">
+        <SystemCapabilities />
       </div>
 
       <div id="services" data-webild-section="FeaturesFluidUseCases" data-webild-section-id="FeaturesFluidUseCases-1" data-section="services">
@@ -179,6 +201,10 @@ export default function HomePage() {
         />
       </div>
 
+      <div id="integrations" data-webild-section="IntegrationsStack" data-webild-section-id="IntegrationsStack-1" data-section="integrations">
+        <IntegrationsStack />
+      </div>
+
       <div id="pricing" data-webild-section="PricingFluidPlans" data-webild-section-id="PricingFluidPlans-1" data-section="pricing">
         <PricingFluidPlans
           label="Offers"
@@ -241,6 +267,10 @@ export default function HomePage() {
             }
           ]}
         />
+      </div>
+
+      <div id="compare" data-webild-section="ComparePlansTable" data-webild-section-id="ComparePlansTable-1" data-section="compare">
+        <ComparePlansTable />
       </div>
 
       <div id="team" data-webild-section="TeamFluidPortraits" data-webild-section-id="TeamFluidPortraits-1" data-section="team">
@@ -441,7 +471,7 @@ export default function HomePage() {
           }}
           secondaryButton={{
             text: "Replay the 8:47 p.m. demo",
-            href: "#process"
+            href: "#how-it-works"
           }}
         />
       </div>
