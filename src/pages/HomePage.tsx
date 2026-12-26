@@ -261,13 +261,6 @@ export default function HomePage() {
           description="One focused collective combining conversion design, automation engineering, and CRM architecture."
           items={[
             {
-              name: "Chris Montiel",
-              role: "Founder & Lead Strategist",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NJIHmRbfE0tq10SMZSbWCMbEzm/uploaded-1798256579796-ek68jwvz.jpg?_wi=1",
-              imageAlt: "Portrait of Chris Montiel, Founder and Lead Strategist at NuvaLuxe Collective",
-              imageClassName: "saturate-[0.58] sepia-[0.09] brightness-[0.97] contrast-[1.02]"
-            },
-            {
               name: "Priya Turner",
               role: "AI Systems Architect",
               imageSrc: "https://img.b2bpic.net/free-photo/young-female-entrepreneur-working-her-office-using-laptop-typing-preparing-team-meeting_1258-194475.jpg",
