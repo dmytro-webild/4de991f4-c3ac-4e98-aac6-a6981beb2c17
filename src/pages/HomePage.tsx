@@ -353,27 +353,47 @@ export default function HomePage() {
           label="Questions"
           title="Everything you need"
           mutedTitle="to know first."
-          description="Clear answers on the Digital Presence Audit, CRM integrations, brand tone, and after-hours handoffs."
+          description="Straight answers on the free audit, response speed, AI voice, integrations, pricing, and why waiting costs more than starting."
           items={[
             {
               question: "What is included in the free Digital Presence Audit?",
-              answer: "We review your website conversion path, form and ad capture, after-hours response speed, and calendar booking flow — then deliver a concise roadmap showing where leads get stuck."
+              answer: "We inspect the four places revenue quietly leaks: your website conversion path, your form and ad capture, your after-hours response speed, and your calendar booking flow. You walk away with a clear, prioritized roadmap showing exactly where prospects drop off and how to fix it — with zero obligation and no high-pressure pitch. Even if we never work together, you'll know where your next booked appointments are hiding."
             },
             {
-              question: "Does this integrate with our existing CRM?",
-              answer: "Yes. We connect with most major CRMs and calendar platforms so every lead, transcript, and appointment stays in the system your team already runs."
+              question: "How fast are after-hours inquiries and missed calls actually answered?",
+              answer: "Within seconds — inside a sub-45-second response window, day, night, and all weekend. The numbers are unforgiving: 78% of leads buy from the first business that replies, and responding within five minutes makes you 21× more likely to convert. When a call goes unanswered, missed-call text-back engages them immediately so they book with you instead of calling the next name on the list."
             },
             {
-              question: "Will the AI sound like our brand?",
-              answer: "Every response flow is written and tuned to match your business tone, phrasing, and boundaries — calm, direct, and never robotic."
+              question: "Will the AI sound like our brand — or like an obvious, robotic script?",
+              answer: "Never robotic. Every message flow is written and tuned to match your exact tone, phrasing, and boundaries — calm, direct, and genuinely helpful. Most prospects simply experience a remarkably attentive front desk that answers fast, asks the right qualifying questions, and offers real openings from your calendar right inside the conversation."
             },
             {
-              question: "How quickly are after-hours inquiries answered?",
-              answer: "Inquiries receive a tailored reply within seconds, day or night, keeping high-intent prospects engaged before they move on to the next business."
+              question: "What happens when a lead needs a real member of our team?",
+              answer: "The moment a prospect qualifies, books, or asks a nuanced question outside standard flow, your team receives an instant alert with the full conversation history and key details already attached. No digging through inboxes, no repeating intake questions, and no blind calls — just warm, organized conversations ready to close."
             },
             {
-              question: "What happens when a lead needs a real team member?",
-              answer: "As soon as a lead is qualified or asks a nuanced question, your team receives an instant alert with the complete conversation history for a seamless handoff."
+              question: "Does this integrate with our existing CRM, calendar, and inbox?",
+              answer: "Yes — no rip-and-replace and no messy migration project. NuvaLuxe connects cleanly with the tools you already pay for, including Google Calendar, Outlook, Gmail, Twilio SMS, Stripe, Zapier, HubSpot CRM, and Slack. Every lead, transcript, and confirmed booking flows straight into the system your team already runs."
+            },
+            {
+              question: "How long does it take to launch — and how much time does it take from me?",
+              answer: "Days, not months. You're running a business, not managing a bloated six-month agency build. Once onboarded, our team builds the system, connects your calendar and CRM, tunes your AI follow-up flows, and tests every step end-to-end. You review and approve before we flip the switch — keeping your workload minimal from kickoff to live bookings."
+            },
+            {
+              question: "Which plan should I start with — Launch, Growth, or Dominance?",
+              answer: "Match the tier to where your biggest leak lives today. Launch ($99/mo, $497 setup) puts a real, findable website under your name. Growth ($397/mo, $1,497 setup) — our most popular choice — adds the full AI appointment engine: qualification, email and SMS follow-up, CRM pipeline, missed-call text-back, reminders, reactivation, and review requests. Dominance ($997/mo, $2,997 setup) adds a 24/7 AI phone receptionist, phone booking, advanced routing, and custom AI workflows for higher-volume teams."
+            },
+            {
+              question: "Are there long-term contracts, or can we cancel anytime?",
+              answer: "Zero long-term contracts. Every plan carries a straightforward one-time setup fee and a simple month-to-month subscription you can cancel anytime. We don't lock owners into agreements that protect poor performance — we earn your business every month by keeping your pipeline moving and your calendar booked, or you leave."
+            },
+            {
+              question: "I already get clients from referrals or social media — do I still need this?",
+              answer: "Yes — because attention without instant follow-up is still a leak. Social platforms are rented land whose rules can shift overnight, and even referred prospects check you out online before reaching out. When they reach out after hours or between meetings, a slow reply hands the deal to whoever answers first. Automated qualification and booking turn the reputation you've already built into confirmed appointments."
+            },
+            {
+              question: "What does waiting actually cost compared to putting this in place now?",
+              answer: "Do the math on just one or two jobs lost each month to unanswered calls, slow replies, or forgotten inbox leads. Right now, 35% of inbound leads never receive a follow-up — and after 24 hours, a cold lead is worth $0. Automating speed captures the demand you're already earning without adding payroll or working weekends. Start with the free audit so you can see the exact leaks before spending a dime."
             }
           ]}
           contactCard={{
