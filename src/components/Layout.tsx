@@ -62,8 +62,9 @@ export default function Layout() {
           wordmark="NuvaLuxe"
           description="Turn your business inquiries into booked appointments with AI follow-up, CRM integration, and automated lead management systems."
           subscribe={{
-            placeholder: "Enter your work email",
-            button: "Get Audit"
+            label: "Sign up for our newsletter",
+            placeholder: "Enter your email",
+            button: "Subscribe"
           }}
           columns={[
             {
@@ -162,9 +163,9 @@ export default function Layout() {
             }
           ]}
           copyright="© 2026 NuvaLuxe Collective. All rights reserved."
-          successText="Audit request submitted successfully."
-          sendingText="Sending request..."
-          errorText="Could not submit. Please try again."
+          successText="You're subscribed to our newsletter."
+          sendingText="Subscribing..."
+          errorText="Could not subscribe. Please try again."
         />
       </footer>
       <AccessibilityWidget brand="NuvaLuxe Collective" />
