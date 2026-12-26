@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -16,10 +16,11 @@ type ContactFluidFormProps = {
   title?: string;
   mutedTitle?: string;
   nameLabel?: string;
+  phoneLabel?: string;
   emailLabel?: string;
   companyLabel?: string;
   messageLabel?: string;
-  placeholders?: { name?: string; company?: string; message?: string };
+  placeholders?: { name?: string; phone?: string; email?: string; company?: string; message?: string };
   submitText?: string;
   reassurance?: string;
   successText?: string;
@@ -35,6 +36,17 @@ type ContactFluidFormProps = {
   ariaLabel?: string;
   className?: string;
 };
+
+const formatList = (items: string[]) =>
+  items.length <= 1
+    ? (items[0] ?? "")
+    : items.length === 2
+      ? `${items[0]} and ${items[1]}`
+      : `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+
+type RequiredField = "name" | "phone" | "email";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Avatar = { imageSrc?: string; imageAlt?: string; initials?: string };
 type Calendar = { title?: string; days?: { label: string; date: string }[]; activeDay?: number; slots?: string[]; buttonText?: string; href?: string };
@@ -56,6 +68,7 @@ const ContactFluidForm = ({
   title = "Talk to a real person.",
   mutedTitle = "a real person.",
   nameLabel = "Name",
+  phoneLabel = "Phone number",
   emailLabel = "Work email",
   companyLabel = "Company",
   messageLabel = "Message",
@@ -77,6 +90,8 @@ const ContactFluidForm = ({
 }: ContactFluidFormProps) => {
   const mediaRef = useRef<HTMLDivElement>(null);
   const form = useSiteForm();
+  const [validationError, setValidationError] = useState("");
+  const [invalidFields, setInvalidFields] = useState<Partial<Record<RequiredField, boolean>>>({});
   const reduce = Boolean(useReducedMotion());
   const mediaInView = useInView(mediaRef, { once: true, margin: "0px 0px -10% 0px" });
   const mediaReady = useImageReady(mediaRef, mediaInView);
@@ -90,6 +105,80 @@ const ContactFluidForm = ({
     transition: { duration: base, ease, delay },
   });
 
+  const clearFieldError = (field: RequiredField) => {
+    if (!invalidFields[field] && !validationError) return;
+    setInvalidFields((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+    setValidationError("");
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const formEl = event.currentTarget;
+    const data = new FormData(formEl);
+    const name = String(data.get("name") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const phoneDigits = phone.replace(/\D/g, "");
+
+    const nextInvalid: Partial<Record<RequiredField, boolean>> = {};
+    const missing: string[] = [];
+    const malformed: string[] = [];
+
+    if (!name) {
+      nextInvalid.name = true;
+      missing.push(nameLabel);
+    }
+    if (!phone) {
+      nextInvalid.phone = true;
+      missing.push(phoneLabel);
+    } else if (phoneDigits.length < 7) {
+      nextInvalid.phone = true;
+      malformed.push(phoneLabel);
+    }
+    if (!email) {
+      nextInvalid.email = true;
+      missing.push(emailLabel);
+    } else if (!EMAIL_PATTERN.test(email)) {
+      nextInvalid.email = true;
+      malformed.push(emailLabel);
+    }
+
+    if (missing.length > 0 || malformed.length > 0) {
+      event.preventDefault();
+      setInvalidFields(nextInvalid);
+      const parts: string[] = [];
+      if (missing.length > 0) parts.push(`Please provide your ${formatList(missing)}`);
+      if (malformed.length > 0) parts.push(`enter a valid ${formatList(malformed)}`);
+      setValidationError(
+        parts.length === 2
+          ? `${parts[0]} and ${parts[1]} to submit this request.`
+          : missing.length > 0
+            ? `${parts[0]} to submit this request.`
+            : `Please ${parts[0]}.`,
+      );
+      const firstKey = (["name", "phone", "email"] as RequiredField[]).find((k) => nextInvalid[k]);
+      const target = firstKey ? formEl.elements.namedItem(firstKey) : null;
+      if (target instanceof HTMLElement) target.focus();
+      return;
+    }
+
+    setInvalidFields({});
+    setValidationError("");
+    form.onSubmit(event);
+  };
+
+  const inputClass = (invalid?: boolean) =>
+    cn(
+      "h-11 w-full rounded-lg border bg-background px-3 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:outline-none",
+      invalid
+        ? "border-destructive focus:border-destructive"
+        : "border-border focus:border-foreground/40",
+    );
+
   return (
     <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
@@ -101,26 +190,73 @@ const ContactFluidForm = ({
         )}
         <MutedAccentTitle text={title} muted={mutedTitle} as="h2" className="mt-5 max-w-[18ch] text-[length:var(--text-h1)] [overflow-wrap:anywhere]" />
         <div className="mt-[clamp(2rem,4vw,3.5rem)] grid gap-[var(--gap)] lg:grid-cols-2">
-          <motion.form {...rise(0.1)} onSubmit={form.onSubmit} className="kit-card flex flex-col gap-5 p-6">
+          <motion.form {...rise(0.1)} onSubmit={handleSubmit} noValidate className="kit-card flex flex-col gap-5 p-6">
             {form.honeypot}
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="flex flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
-                {nameLabel}
-                <input type="text" name="name" autoComplete="name" placeholder={placeholders?.name ?? "Your name"} className="h-11 w-full rounded-lg border border-border bg-background px-3 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none" />
+                <span>
+                  {nameLabel} <span aria-hidden="true" className="text-accent">*</span>
+                </span>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  aria-required="true"
+                  aria-invalid={invalidFields.name || undefined}
+                  autoComplete="name"
+                  onChange={() => clearFieldError("name")}
+                  placeholder={placeholders?.name ?? "Your name"}
+                  className={inputClass(invalidFields.name)}
+                />
               </label>
               <label className="flex flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
-                {emailLabel}
-                <input type="email" name="email" autoComplete="email" placeholder="you@email.com" className="h-11 w-full rounded-lg border border-border bg-background px-3 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none" />
+                <span>
+                  {phoneLabel} <span aria-hidden="true" className="text-accent">*</span>
+                </span>
+                <input
+                  type="tel"
+                  name="phone"
+                  required
+                  aria-required="true"
+                  aria-invalid={invalidFields.phone || undefined}
+                  autoComplete="tel"
+                  onChange={() => clearFieldError("phone")}
+                  placeholder={placeholders?.phone ?? ""}
+                  className={inputClass(invalidFields.phone)}
+                />
               </label>
             </div>
-            <label className="flex flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
-              {companyLabel}
-              <input type="text" name="company" autoComplete="organization" placeholder={placeholders?.company ?? "Your company"} className="h-11 w-full rounded-lg border border-border bg-background px-3 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none" />
-            </label>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <label className="flex flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
+                <span>
+                  {emailLabel} <span aria-hidden="true" className="text-accent">*</span>
+                </span>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  aria-required="true"
+                  aria-invalid={invalidFields.email || undefined}
+                  autoComplete="email"
+                  onChange={() => clearFieldError("email")}
+                  placeholder={placeholders?.email ?? "you@email.com"}
+                  className={inputClass(invalidFields.email)}
+                />
+              </label>
+              <label className="flex flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
+                {companyLabel}
+                <input type="text" name="company" autoComplete="organization" placeholder={placeholders?.company ?? "Your company"} className={inputClass()} />
+              </label>
+            </div>
             <label className="flex flex-1 flex-col gap-2 text-[length:var(--text-small)] text-muted-foreground">
               {messageLabel}
               <textarea name="message" rows={5} placeholder={placeholders?.message ?? "Tell us a little about your team"} className="min-h-32 w-full flex-1 resize-none rounded-lg border border-border bg-background px-3 py-3 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none" />
             </label>
+            {validationError && (
+              <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-[length:var(--text-small)] text-foreground">
+                {validationError}
+              </p>
+            )}
             <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary w-full">
               {form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : submitText}
               <ArrowRight size={14} aria-hidden="true" />

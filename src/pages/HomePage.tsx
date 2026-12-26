@@ -546,6 +546,7 @@ export default function HomePage() {
           title="Find where your leads get stuck."
           mutedTitle="leads get stuck."
           nameLabel="Full name"
+          phoneLabel="Phone number"
           emailLabel="Work email"
           companyLabel="Business name"
           messageLabel="Website URL & biggest bottleneck"
@@ -585,6 +586,7 @@ export default function HomePage() {
           errorText="Submission failed. Please check your inputs and try again."
           placeholders={{
             name: "Jordan Hayes",
+            phone: "",
             company: "Northstar Properties",
             message: "https://yourbusiness.com — tell us where inquiries slow down"
           }}
