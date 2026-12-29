@@ -1,9 +1,9 @@
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, CalendarCheck2, Check, Clock, MessageSquareText, Sparkle } from "lucide-react";
-import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import LaptopScroll from "@/components/showcase/LaptopScroll";
+import TypewriterText from "@/components/showcase/TypewriterText";
 
 type Button = { text: string; href: string };
 
@@ -63,6 +63,13 @@ const wrapLines = (ctx: CanvasRenderingContext2D, text: string, maxWidth: number
 const readToken = (styles: CSSStyleDeclaration, name: string, fallback: string) =>
   styles.getPropertyValue(name).trim() || fallback;
 
+const cleanWord = (word: string) => word.toLowerCase().replace(/[.,!?;:]+$/, "");
+
+const splitTrailingPunct = (word: string): [string, string] => {
+  const match = word.match(/^(.+?)([.,!?;:]*)$/);
+  return match ? [match[1], match[2]] : [word, ""];
+};
+
 export default function HeroKeynoteShowcase({
   brand = "NuvaLuxe Collective",
   logoSrc,
@@ -77,6 +84,59 @@ export default function HeroKeynoteShowcase({
 }: HeroKeynoteShowcaseProps) {
   const reduce = useReducedMotion();
   const { ease, base } = useKitMotion();
+
+  const { headlineBefore, headlineWords, headlineAfter, headlineWordClassName } = useMemo(() => {
+    const trimmedTitle = title.trim();
+    const trimmedMuted = mutedTitle?.trim() ?? "";
+
+    const titleTokens = trimmedTitle.split(/\s+/).filter(Boolean);
+    const mutedClean = trimmedMuted.split(/\s+/).filter(Boolean).map(cleanWord);
+    const matchStart = mutedClean.length
+      ? titleTokens.findIndex((_, i) =>
+          mutedClean.every(
+            (target, j) => titleTokens[i + j] !== undefined && cleanWord(titleTokens[i + j]) === target,
+          ),
+        )
+      : -1;
+
+    let mainText = trimmedTitle;
+    let afterText = "";
+    let muteTypedWord = false;
+
+    if (trimmedMuted) {
+      if (matchStart >= 0) {
+        const matchEnd = matchStart + mutedClean.length;
+        if (matchEnd === titleTokens.length && matchStart > 0) {
+          mainText = titleTokens.slice(0, matchStart).join(" ");
+          afterText = titleTokens.slice(matchStart).join(" ");
+        } else if (matchEnd === titleTokens.length) {
+          mainText = trimmedTitle;
+          muteTypedWord = true;
+        }
+      } else {
+        afterText = trimmedMuted;
+      }
+    }
+
+    const parts = mainText.split(/\s+/).filter(Boolean);
+    const rawLast = parts.pop() ?? "";
+    const [lastBase, trailingPunct] = splitTrailingPunct(rawLast);
+    const before = parts.join(" ");
+    const shouldCycle = /^give every inquiry a clear path\.?$/i.test(mainText);
+    const siteWords = ["reply", "handoff", "booking"].filter(
+      (word) => word.toLowerCase() !== lastBase.toLowerCase(),
+    );
+    return {
+      headlineBefore: before,
+      headlineWords: shouldCycle
+        ? [lastBase, ...siteWords].map((word) => `${word}${trailingPunct}`)
+        : rawLast
+          ? [rawLast]
+          : [],
+      headlineAfter: afterText || undefined,
+      headlineWordClassName: muteTypedWord ? "text-muted-foreground" : undefined,
+    };
+  }, [title, mutedTitle]);
 
   const rise = (index: number) => ({
     initial: reduce ? false : { opacity: 0, y: 14 },
@@ -461,13 +521,16 @@ export default function HeroKeynoteShowcase({
         </motion.div>
       )}
 
-      <MutedAccentTitle
+      <TypewriterText
         as="h1"
-        text={title}
-        muted={mutedTitle}
-        play
-        delay={introDelay + 0.06}
-        className="mt-4 max-w-[18ch] text-balance text-center text-[length:var(--text-display)] font-medium leading-[1.02] tracking-[-0.045em]"
+        before={headlineBefore}
+        words={headlineWords}
+        after={headlineAfter}
+        wordClassName={headlineWordClassName}
+        afterClassName="text-muted-foreground"
+        speed={8}
+        pause={2200}
+        className="mt-4 max-w-[18ch] text-balance text-center text-[length:var(--text-display)] font-medium leading-[1.02] tracking-[-0.045em] text-foreground"
       />
 
       {description && (
