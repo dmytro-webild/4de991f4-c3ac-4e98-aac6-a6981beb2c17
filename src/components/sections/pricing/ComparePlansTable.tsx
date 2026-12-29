@@ -1,7 +1,10 @@
+import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Check, Minus, Sparkle } from "lucide-react";
 import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
 import { useKitMotion } from "@/components/kit/kitMotion";
+
+type PlanKey = "launch" | "growth" | "dominance";
 
 type MatrixRow = {
   capability: string;
@@ -19,6 +22,12 @@ type ComparePlansTableProps = {
   ctaHref?: string;
   className?: string;
 };
+
+const PLAN_META: { key: PlanKey; name: string; price: string; setup: string; badge?: string }[] = [
+  { key: "launch", name: "Launch", price: "$99/mo", setup: "$497 setup" },
+  { key: "growth", name: "Growth", price: "$397/mo", setup: "$1,497 setup", badge: "Most Popular" },
+  { key: "dominance", name: "Dominance", price: "$997/mo", setup: "$2,997 setup" },
+];
 
 const ROWS: MatrixRow[] = [
   { capability: "Professional website", launch: true, growth: true, dominance: true },
@@ -66,6 +75,9 @@ export default function ComparePlansTable({
 }: ComparePlansTableProps) {
   const reduce = useReducedMotion();
   const { ease, base } = useKitMotion();
+  const [selectedPlan, setSelectedPlan] = useState<PlanKey>("growth");
+  const activeMeta = PLAN_META.find((p) => p.key === selectedPlan) ?? PLAN_META[1];
+  const isFeatured = selectedPlan === "growth";
 
   return (
     <section
@@ -92,22 +104,122 @@ export default function ComparePlansTable({
             </p>
           </div>
 
-          <a href={ctaHref} className="btn-primary group shrink-0 self-start lg:self-end">
+          <a href={ctaHref} className="btn-primary group w-full shrink-0 sm:w-auto lg:self-end">
             <span>{ctaText}</span>
             <ArrowRight
               aria-hidden="true"
               size={14}
-              className="transition-transform duration-300 group-hover:translate-x-0.5"
+              className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5"
             />
           </a>
         </div>
 
+        {/* Mobile: Zero-horizontal-scroll segmented plan switcher */}
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: base * 0.85, ease }}
+          className="mt-10 md:hidden"
+        >
+          <div
+            role="tablist"
+            aria-label="Select a plan to compare"
+            className="grid grid-cols-3 gap-1 rounded-full border border-border bg-card p-1"
+          >
+            {PLAN_META.map((plan) => {
+              const active = plan.key === selectedPlan;
+              return (
+                <button
+                  key={plan.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedPlan(plan.key)}
+                  className={`min-h-[2.7rem] rounded-full px-2 text-[0.8125rem] font-medium transition-colors ${
+                    active
+                      ? plan.key === "growth"
+                        ? "bg-deep text-white"
+                        : "bg-foreground text-background"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {plan.name}
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            className={`mt-4 overflow-hidden rounded-[var(--radius-card)] border ${
+              isFeatured ? "border-accent/45 bg-deep text-white" : "border-border bg-card text-foreground"
+            }`}
+          >
+            <div className={`flex items-center justify-between gap-3 border-b px-5 py-4 ${isFeatured ? "border-white/10" : "border-border"}`}>
+              <div>
+                <div className="flex items-center gap-2">
+                  <p className="font-heading text-[length:var(--text-h3)] font-medium tracking-[-0.02em]">
+                    {activeMeta.name}
+                  </p>
+                  {activeMeta.badge && (
+                    <span className="rounded-full border border-accent/45 bg-accent/20 px-2 py-0.5 text-[0.625rem] font-medium uppercase tracking-[0.07em] text-accent">
+                      {activeMeta.badge}
+                    </span>
+                  )}
+                </div>
+                <p className={`mt-0.5 text-[0.75rem] tabular-nums ${isFeatured ? "text-white/65" : "text-muted-foreground"}`}>
+                  {activeMeta.setup}
+                </p>
+              </div>
+              <p className={`font-heading text-[1.35rem] font-medium tabular-nums tracking-[-0.03em] ${isFeatured ? "text-accent" : "text-foreground"}`}>
+                {activeMeta.price}
+              </p>
+            </div>
+
+            <ul className={`divide-y ${isFeatured ? "divide-white/10" : "divide-border/75"}`}>
+              {ROWS.map((row) => {
+                const included = row[selectedPlan];
+                return (
+                  <li key={`${selectedPlan}-${row.capability}`} className="flex items-center justify-between gap-4 px-5 py-3.5">
+                    <span className={`text-[length:var(--text-small)] leading-snug ${
+                      included
+                        ? isFeatured
+                          ? "font-medium text-white/95"
+                          : "font-medium text-foreground"
+                        : isFeatured
+                          ? "text-white/40"
+                          : "text-muted-foreground/75"
+                    }`}>
+                      {row.capability}
+                    </span>
+                    <span
+                      aria-label={included ? "Included" : "Not included"}
+                      className={`flex size-6 shrink-0 items-center justify-center rounded-full ${
+                        included
+                          ? isFeatured
+                            ? "bg-accent text-accent-foreground"
+                            : "bg-foreground/10 text-foreground"
+                          : isFeatured
+                            ? "text-white/30"
+                            : "text-muted-foreground/45"
+                      }`}
+                    >
+                      {included ? <Check aria-hidden="true" size={13} strokeWidth={2.5} /> : <Minus aria-hidden="true" size={14} />}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </motion.div>
+
+        {/* Tablet & Desktop: Full Comparison Matrix */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: base * 0.9, ease }}
-          className="mt-12 overflow-hidden rounded-[var(--radius-card)] border border-border bg-card"
+          className="mt-12 hidden overflow-hidden rounded-[var(--radius-card)] border border-border bg-card md:block"
         >
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-left">

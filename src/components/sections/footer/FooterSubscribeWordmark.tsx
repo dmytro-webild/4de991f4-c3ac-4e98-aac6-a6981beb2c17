@@ -1,5 +1,6 @@
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { ChevronDown } from "lucide-react";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { useSiteForm } from "@/components/kit/submitForm";
 
@@ -49,6 +50,7 @@ export default function FooterSubscribeWordmark({
   const reduce = useReducedMotion();
   const { ease, base } = useKitMotion();
   const ref = useRef<HTMLElement>(null);
+  const [openCol, setOpenCol] = useState<number | null>(0);
   const form = useSiteForm();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
   const wordY = useTransform(scrollYProgress, [0, 1], ["30%", "22%"]);
@@ -63,7 +65,7 @@ export default function FooterSubscribeWordmark({
   return (
     <section ref={ref} aria-label="Footer" className={`relative overflow-hidden pt-[var(--section-space)] ${className}`}>
       <div className="mx-auto w-[var(--container)]">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
           <motion.div {...rise(0)} className="max-w-[26rem]">
             <a href="#" aria-label={brand} className="flex items-center gap-3 text-foreground">
               {logoSrc ? (
@@ -90,7 +92,7 @@ export default function FooterSubscribeWordmark({
                 {subscribe.label}
               </p>
             )}
-            <form onSubmit={form.onSubmit} className={`${subscribe.label ? "mt-2.5" : "mt-6"} flex h-11 w-full max-w-[23rem] overflow-hidden rounded-full border border-border bg-card p-1`}>
+            <form onSubmit={form.onSubmit} className={`${subscribe.label ? "mt-2.5" : "mt-6"} flex min-h-12 w-full max-w-[23rem] overflow-hidden rounded-full border border-border bg-card p-1`}>
               {form.honeypot}
               <input type="hidden" name="topic" value="Newsletter signup" />
               <input
@@ -112,7 +114,56 @@ export default function FooterSubscribeWordmark({
             )}
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+          {/* Mobile: Simplified collapsible accordions */}
+          <div className="divide-y divide-border/80 border-y border-border/80 sm:hidden">
+            {columns.map((column, i) => {
+              const isOpen = openCol === i;
+              return (
+                <div key={`mobile-${column.title}-${i}`}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenCol(isOpen ? null : i)}
+                    className="flex min-h-[3.25rem] w-full items-center justify-between gap-3 py-3 text-left"
+                  >
+                    <span className="text-[length:var(--text-body)] font-medium text-foreground">
+                      {column.title}
+                    </span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      size={17}
+                      className={`shrink-0 text-muted-foreground transition-transform duration-200 ${isOpen ? "rotate-180 text-foreground" : ""}`}
+                    />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.ul
+                        initial={reduce ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={reduce ? undefined : { height: 0, opacity: 0 }}
+                        transition={{ duration: 0.24, ease }}
+                        className="overflow-hidden pb-3"
+                      >
+                        {column.links.map((link, j) => (
+                          <li key={`${link.text}-${j}`}>
+                            <a
+                              href={link.href}
+                              className="flex min-h-[2.65rem] items-center text-[length:var(--text-small)] text-muted-foreground transition-colors hover:text-foreground active:text-foreground"
+                            >
+                              {link.text}
+                            </a>
+                          </li>
+                        ))}
+                      </motion.ul>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Tablet & Desktop: Original 4-column grid */}
+          <div className="hidden gap-x-6 gap-y-10 sm:grid sm:grid-cols-4">
             {columns.map((column, i) => (
               <motion.div key={`${column.title}-${i}`} {...rise(1 + i)}>
                 <p className="text-[length:var(--text-small)] text-muted-foreground">{column.title}</p>
@@ -135,7 +186,7 @@ export default function FooterSubscribeWordmark({
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: base, ease }}
-          className="mt-[clamp(3rem,6vw,5rem)] h-px origin-left bg-border"
+          className="mt-[clamp(2.5rem,6vw,5rem)] h-px origin-left bg-border"
         />
         <motion.div {...rise(2)} className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[length:var(--text-small)] text-muted-foreground">{copyright}</p>

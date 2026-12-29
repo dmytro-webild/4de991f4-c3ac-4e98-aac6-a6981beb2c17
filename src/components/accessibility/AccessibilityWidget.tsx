@@ -317,7 +317,7 @@ export default function AccessibilityWidget({
       {/* Floating Launcher & Panel (pixel-sized so root text scaling never breaks controls) */}
       <div
         data-a11y-widget="root"
-        className="fixed bottom-[16px] left-[16px] z-[60] flex flex-col items-start gap-[12px] sm:bottom-[24px] sm:left-[24px]"
+        className="fixed bottom-[calc(5.2rem+env(safe-area-inset-bottom))] left-[12px] z-[60] flex flex-col items-start gap-[12px] lg:bottom-[24px] lg:left-[24px]"
       >
         <AnimatePresence>
           {open && (
@@ -331,7 +331,7 @@ export default function AccessibilityWidget({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={disableMotion ? undefined : { opacity: 0, y: 14, scale: 0.96 }}
               transition={{ duration: base * 0.5, ease }}
-              className="flex h-[min(calc(100svh-6.25rem),620px)] w-[min(calc(100vw-2rem),396px)] origin-bottom-left flex-col overflow-hidden rounded-[24px] border border-border bg-background text-foreground shadow-[0_32px_90px_-28px_rgba(13,13,12,0.45)]"
+              className="flex h-[min(calc(100svh-9.75rem-env(safe-area-inset-bottom)),620px)] w-[min(calc(100vw-1.5rem),396px)] origin-bottom-left flex-col overflow-hidden rounded-[24px] border border-border bg-background text-foreground shadow-[0_32px_90px_-28px_rgba(13,13,12,0.45)] lg:h-[min(calc(100svh-6.25rem),620px)] lg:w-[min(calc(100vw-2rem),396px)]"
             >
               {/* Obsidian Header */}
               <div className="relative shrink-0 overflow-hidden bg-deep px-[20px] pb-[14px] pt-[16px] text-white">
@@ -910,13 +910,13 @@ export default function AccessibilityWidget({
           whileHover={disableMotion ? undefined : { y: -2 }}
           whileTap={disableMotion ? undefined : { scale: 0.97 }}
           transition={{ duration: 0.25, ease }}
-          className="relative flex size-[52px] items-center justify-center rounded-full border border-white/15 bg-deep text-white shadow-[0_24px_60px_-18px_rgba(13,13,12,0.55)] transition-colors hover:border-accent/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="relative flex size-[44px] items-center justify-center rounded-full border border-white/15 bg-deep text-white shadow-[0_24px_60px_-18px_rgba(13,13,12,0.55)] transition-colors hover:border-accent/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:size-[52px]"
         >
           {open ? (
-            <X aria-hidden="true" size={20} />
+            <X aria-hidden="true" size={18} />
           ) : (
-            <span className="flex size-[34px] items-center justify-center rounded-full bg-accent text-accent-foreground">
-              <Accessibility aria-hidden="true" size={20} strokeWidth={2.2} />
+            <span className="flex size-[30px] items-center justify-center rounded-full bg-accent text-accent-foreground lg:size-[34px]">
+              <Accessibility aria-hidden="true" size={18} strokeWidth={2.2} />
             </span>
           )}
           {!open && activeCount > 0 && (

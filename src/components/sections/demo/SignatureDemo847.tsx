@@ -150,13 +150,59 @@ export default function SignatureDemo847({
           </div>
         </div>
 
-        <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
-          {/* Interactive Step Selector */}
+        <div className="mt-10 grid items-stretch gap-5 lg:mt-12 lg:grid-cols-12 lg:gap-8">
+          {/* Mobile: Compact horizontal step pills + active summary */}
+          <div className="flex flex-col gap-3 lg:hidden">
+            <div
+              role="tablist"
+              aria-label="8:47 PM workflow steps mobile"
+              className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {STEPS.map((step, i) => {
+                const isActive = i === active;
+                const isDone = i < active;
+                return (
+                  <button
+                    key={`mobile-${step.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => selectStep(i)}
+                    className={`inline-flex min-h-[2.5rem] shrink-0 items-center gap-2 rounded-full border px-3.5 text-[0.75rem] font-medium whitespace-nowrap transition-colors active:scale-95 ${
+                      isActive
+                        ? "border-foreground bg-foreground text-background"
+                        : isDone
+                          ? "border-accent/40 bg-accent/15 text-foreground"
+                          : "border-border bg-card text-muted-foreground"
+                    }`}
+                  >
+                    <span className="tabular-nums opacity-75">0{i + 1}</span>
+                    <span>{step.title.split(" ").slice(-1)[0]}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="rounded-[1rem] border border-border/80 bg-card px-4 py-3">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[length:var(--text-small)] font-medium text-foreground">
+                  0{active + 1} · {current.title}
+                </p>
+                <span className="shrink-0 text-[0.7rem] font-medium tabular-nums text-muted-foreground">
+                  {current.time}
+                </span>
+              </div>
+              <p className="mt-1.5 text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">
+                {current.summary}
+              </p>
+            </div>
+          </div>
+
+          {/* Desktop: Interactive Step Selector */}
           <div
             role="tablist"
             aria-label="8:47 PM workflow steps"
             aria-orientation="vertical"
-            className="flex flex-col gap-2.5 lg:col-span-5"
+            className="hidden flex-col gap-2.5 lg:col-span-5 lg:flex"
           >
             {STEPS.map((step, i) => {
               const isActive = i === active;
