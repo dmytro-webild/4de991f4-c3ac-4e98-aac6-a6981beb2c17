@@ -244,6 +244,8 @@ const LaptopScroll = ({
     let dead = false;
     let inView = true;
     let travel = 1;
+    let closedOffsetY = 0;
+    let closedScale = 1;
     let currentProgress = reduce ? 1 : 0;
     let targetProgress = reduce ? 1 : 0;
     let rafId = 0;
@@ -265,6 +267,8 @@ const LaptopScroll = ({
       if (!renderer || !loaded) return;
       drawn = opened;
       lid.rotation.x = mix(CLOSED_ANGLE, OPEN_ANGLE, opened);
+      world.position.y = mix(closedOffsetY, 0, opened);
+      world.scale.setScalar(mix(closedScale, 1, opened));
       displayMaterial.color.setScalar(smoother(range(opened, 0.16, 0.84)));
       renderer.render(scene, camera);
     };
@@ -384,24 +388,78 @@ const LaptopScroll = ({
       rafId = requestAnimationFrame(tick);
     };
 
+    const CLOSED_BACK = 0.04;
+    const CLOSED_FRONT = 0.41;
+    const CLOSED_SPAN = CLOSED_BACK + CLOSED_FRONT;
+    const OPEN_TOP = 0.68;
+    const OPEN_BOTTOM = 0.41;
+    const OPEN_SPAN = OPEN_TOP + OPEN_BOTTOM;
+
+    let lastStageW = 0;
+    let lastStageH = 0;
+    let lastHeadingH = 0;
+
     const measure = () => {
       const stageWidth = stage.clientWidth;
       const stageHeight = stage.clientHeight;
       const portrait = stageWidth < stageHeight;
+      lastStageW = stageWidth;
+      lastStageH = stageHeight;
+      lastHeadingH = heading.offsetHeight;
       travel = Math.max(1, section.offsetHeight - stage.offsetHeight);
 
-      const laptop = portrait
+      let laptop = portrait
         ? Math.min(stageWidth * 0.78, stageHeight * (reduce ? 0.38 : 0.44))
         : Math.min(
             stageWidth * (hasRichHeader ? 0.56 : 0.5),
             stageHeight * (reduce ? 0.52 : hasRichHeader ? 0.72 : 0.76),
           );
-      const hinge = stageHeight * (reduce ? 0.78 : portrait ? 0.67 : hasRichHeader ? 0.67 : 0.62);
+      let hinge = stageHeight * (reduce ? 0.78 : portrait ? 0.67 : hasRichHeader ? 0.67 : 0.62);
+
+      if (hasRichHeader) {
+        const copyBottom = heading.offsetTop + heading.offsetHeight;
+        const minGap = Math.min(112, Math.max(56, stageHeight * 0.095));
+        const bottomPad = Math.max(40, stageHeight * 0.05);
+        const slotTop = copyBottom + minGap;
+        const slotBottom = stageHeight - bottomPad;
+        const slotHeight = Math.max(96, slotBottom - slotTop);
+
+        if (reduce) {
+          laptop = Math.min(laptop, slotHeight / OPEN_SPAN);
+          const openSpan = OPEN_SPAN * laptop;
+          const topY = slotTop + Math.max(0, (slotHeight - openSpan) * 0.5);
+          hinge = topY + OPEN_TOP * laptop;
+          closedOffsetY = 0;
+          closedScale = 1;
+        } else {
+          const maxClosedScale = portrait ? 0.9 : 0.85;
+          const minClosedScale = 0.56;
+          const closedLaptop = Math.min(
+            laptop * maxClosedScale,
+            Math.max(laptop * minClosedScale, slotHeight / CLOSED_SPAN),
+          );
+          const closedSpan = CLOSED_SPAN * closedLaptop;
+          const slack = Math.max(0, slotHeight - closedSpan);
+          const bias = portrait ? 0.55 : 0.78;
+          const idealBack = slotTop + slack * bias;
+          const maxBack = slotBottom - closedSpan;
+          const backY = Math.max(slotTop, Math.min(idealBack, maxBack));
+          const closedHinge = Math.max(hinge, backY + CLOSED_BACK * closedLaptop);
+
+          closedScale = closedLaptop / laptop;
+          closedOffsetY = -(closedHinge - hinge) / laptop;
+        }
+      } else {
+        closedOffsetY = 0;
+        closedScale = 1;
+      }
 
       camera.aspect = stageWidth / stageHeight;
       camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(stageHeight / laptop / (2 * DISTANCE)));
       camera.setViewOffset(stageWidth, stageHeight, 0, stageHeight / 2 - hinge, stageWidth, stageHeight);
       camera.updateMatrixWorld();
+      world.position.y = 0;
+      world.scale.setScalar(1);
       lid.rotation.x = OPEN_ANGLE;
       world.updateMatrixWorld(true);
       const corner = (x: number, y: number) =>
@@ -540,8 +598,15 @@ const LaptopScroll = ({
     const onScroll = () => schedule(false);
 
     measure();
-    const resize = new ResizeObserver(measure);
+    const resize = new ResizeObserver(() => {
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      const hh = heading.offsetHeight;
+      if (w === lastStageW && h === lastStageH && Math.abs(hh - lastHeadingH) <= 2) return;
+      measure();
+    });
     resize.observe(stage);
+    resize.observe(heading);
     const view = new IntersectionObserver(([entry]) => {
       const next = entry.isIntersecting;
       if (next === inView) return;
@@ -600,7 +665,7 @@ const LaptopScroll = ({
           className={cn(
             "absolute inset-x-0 z-10 mx-auto w-[var(--container)] text-center will-change-[transform,opacity]",
             headerContent
-              ? "top-[clamp(4.9rem,9.5svh,6.5rem)] motion-reduce:top-[5rem]"
+              ? "top-[clamp(4.5rem,7.2svh,5.5rem)] lg:top-[clamp(5.15rem,8svh,6rem)] motion-reduce:top-[4.5rem] lg:motion-reduce:top-[5.15rem]"
               : "top-[22svh] md:top-[16svh] motion-reduce:top-[7svh]",
           )}
         >
