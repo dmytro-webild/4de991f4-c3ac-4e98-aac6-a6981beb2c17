@@ -60,7 +60,7 @@ const DEFAULT_ITEMS: Plan[] = [
     ],
     bestFor:
       "The owner who knows 'get a website' has been on the to-do list for two years. This is how you stop saying that and start being found. Your floor. Start here.",
-    button: { text: "Choose Launch", href: "#contact" },
+    button: { text: "Learn more", href: "#contact" },
     icon: "globe",
   },
   {
@@ -87,7 +87,7 @@ const DEFAULT_ITEMS: Plan[] = [
     ],
     bestFor:
       "The owner who's tired of watching good leads rot in the inbox. Contractors, real estate, salons, auto — anyone who'd rather book appointments than chase them. This is where the money is.",
-    button: { text: "Choose Growth", href: "#contact" },
+    button: { text: "Learn more", href: "#contact" },
     featured: true,
     icon: "sparkles",
   },
@@ -113,7 +113,7 @@ const DEFAULT_ITEMS: Plan[] = [
     ],
     bestFor:
       "The established business with volume, a team, and complexity that's outgrown spreadsheets and sticky notes. When Growth isn't enough and you need AI answering the phones too. This is the top.",
-    button: { text: "Choose Dominance", href: "#contact" },
+    button: { text: "Learn more", href: "#contact" },
     icon: "crown",
   },
 ];
