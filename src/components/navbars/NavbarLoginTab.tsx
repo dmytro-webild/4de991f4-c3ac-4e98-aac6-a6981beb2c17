@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { ArrowRight, ArrowUpRight, ChevronRight, X } from "lucide-react";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 
@@ -27,6 +28,15 @@ const DEFAULT_ITEMS: NavItem[] = [
   { name: "Blog", href: "#blog" },
 ];
 
+const NAV_HINTS: Record<string, string> = {
+  "#how-it-works": "Three-step setup & workflow",
+  "#services": "Websites, AI follow-up & CRM",
+  "#pricing": "Plans & comparison",
+  "#team": "Who builds your system",
+  "#faq": "Setup, timing & answers",
+  "#contact": "Book your free audit",
+};
+
 export default function NavbarLoginTab({
   brand = "Veyra",
   logoSrc,
@@ -44,13 +54,38 @@ export default function NavbarLoginTab({
   const panelRef = useRef<HTMLDivElement>(null);
   const plateRef = useRef<HTMLDivElement>(null);
   const hidden = useRef(false);
+  const isDesktop = useRef(false);
   const y = useMotionValue("0%");
   const { scrollY } = useScroll();
   useMenuDialog(open, panelRef, () => setOpen(false));
 
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 55rem)");
+    const sync = () => {
+      isDesktop.current = mq.matches;
+      if (!mq.matches && hidden.current) {
+        hidden.current = false;
+        animate(y, "0%", { duration: 0.2, ease });
+      }
+      if (mq.matches && open) {
+        setOpen(false);
+      }
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, [ease, open, y]);
+
   useMotionValueEvent(scrollY, "change", (now) => {
     const prev = scrollY.getPrevious() ?? 0;
-    if (plateRef.current) plateRef.current.dataset.solid = now > 40 ? "true" : "false";
+    if (plateRef.current) plateRef.current.dataset.solid = now > 24 ? "true" : "false";
+    if (!isDesktop.current || open) {
+      if (hidden.current) {
+        hidden.current = false;
+        animate(y, "0%", { duration: base * 0.5, ease });
+      }
+      return;
+    }
     const hide = now > 120 && now > prev;
     if (hide === hidden.current || reduce) return;
     hidden.current = hide;
@@ -72,15 +107,15 @@ export default function NavbarLoginTab({
         <div
           ref={plateRef}
           data-solid="false"
-          className="border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-500 data-[solid=true]:border-border/80 data-[solid=true]:bg-background/80 data-[solid=true]:backdrop-blur-xl"
+          className="border-b border-border/50 bg-background/85 backdrop-blur-xl transition-[background-color,border-color,backdrop-filter] duration-300 data-[solid=true]:border-border/90 data-[solid=true]:bg-background/94 lg:border-transparent lg:bg-transparent lg:backdrop-blur-none lg:data-[solid=true]:border-border/80 lg:data-[solid=true]:bg-background/80 lg:data-[solid=true]:backdrop-blur-xl"
         >
           <motion.div
             initial={reduce ? false : { opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: base, ease, delay: 0.1 }}
-            className="mx-auto flex h-[4.25rem] w-[var(--container)] items-center justify-between gap-4"
+            className="mx-auto flex h-[3.85rem] w-[var(--container)] items-center justify-between gap-2.5 lg:h-[4.25rem] lg:gap-4"
           >
-            <a href="#" aria-label={brand} className="flex shrink-0 items-center gap-2.5 text-foreground">
+            <a href="#" aria-label={brand} className="flex min-w-0 shrink items-center gap-2 text-foreground lg:shrink-0 lg:gap-2.5">
               {logoSrc ? (
                 <img
                   src={logoSrc}
@@ -92,7 +127,9 @@ export default function NavbarLoginTab({
               ) : (
                 mark
               )}
-              <p className="font-heading text-[length:1.05rem] font-medium leading-none tracking-[-0.03em]">{brand}</p>
+              <p className="truncate font-heading text-[length:0.95rem] font-medium leading-none tracking-[-0.03em] sm:text-[length:1.05rem]">
+                {brand}
+              </p>
             </a>
 
             <ul className="hidden items-center gap-1 lg:flex">
@@ -125,8 +162,12 @@ export default function NavbarLoginTab({
                 </a>
               )}
               {primaryButton && (
-                <a href={primaryButton.href} aria-label={primaryButton.text} className="btn-primary hidden min-h-[2.35rem] px-4 text-[length:0.8125rem] lg:inline-flex">
-                  <p>Free Audit</p>
+                <a
+                  href={primaryButton.href}
+                  aria-label={primaryButton.text}
+                  className="inline-flex min-h-[2.35rem] items-center justify-center rounded-full bg-primary px-3.5 text-[0.75rem] font-medium leading-none text-primary-foreground whitespace-nowrap transition-opacity hover:opacity-90 active:scale-95 sm:px-4 lg:text-[length:0.8125rem]"
+                >
+                  <span>Free Audit</span>
                 </a>
               )}
               <button
@@ -134,7 +175,7 @@ export default function NavbarLoginTab({
                 aria-expanded={open}
                 aria-label={open ? closeText : menuText}
                 onClick={() => setOpen((value) => !value)}
-                className="flex size-10 flex-col items-center justify-center gap-[0.3rem] rounded-full border border-border bg-card/80 text-foreground backdrop-blur-md lg:hidden"
+                className="flex size-10 shrink-0 flex-col items-center justify-center gap-[0.3rem] rounded-full border border-border bg-card text-foreground transition-colors hover:border-foreground/25 active:scale-95 lg:hidden"
               >
                 <div aria-hidden="true" className={`h-px w-4 bg-current transition-transform duration-300 ${open ? "translate-y-[0.19rem] rotate-45" : ""}`} />
                 <div aria-hidden="true" className={`h-px w-4 bg-current transition-transform duration-300 ${open ? "-translate-y-[0.19rem] -rotate-45" : ""}`} />
@@ -146,65 +187,124 @@ export default function NavbarLoginTab({
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            key="sheet"
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label={menuText}
-            initial={reduce ? { opacity: 0 } : { y: "-100%" }}
-            animate={reduce ? { opacity: 1 } : { y: "0%" }}
-            exit={reduce ? { opacity: 0 } : { y: "-100%" }}
-            transition={{ duration: base, ease }}
-            className="fixed inset-x-0 top-0 z-[45] flex max-h-svh flex-col overflow-y-auto border-b border-border bg-background px-[var(--gutter)] pb-6 pt-[6rem] lg:hidden"
-          >
-            <ul className="flex flex-col">
-              {navItems.map((item, i) => (
-                <li key={`${i}-${item.href}`} className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
-                  <motion.a
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    initial={reduce ? false : { y: "110%" }}
-                    animate={{ y: "0%" }}
-                    transition={{ duration: base, ease, delay: 0.15 + i * 0.05 }}
-                    className="block py-2 text-[length:var(--text-h2)] font-medium leading-[1.15] tracking-[-0.03em] text-foreground [overflow-wrap:anywhere]"
-                  >
-                    {item.name}
-                  </motion.a>
-                </li>
-              ))}
-            </ul>
-            {(primaryButton || loginButton || secondaryButton) && (
-              <motion.div
-                initial={reduce ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: base, ease, delay: 0.25 + navItems.length * 0.05 }}
-                className="mt-8 grid gap-2"
-              >
-                {primaryButton && (
-                  <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary w-full">
-                    <p>{primaryButton.text}</p>
-                  </a>
+          <>
+            <motion.div
+              key="nav-backdrop"
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onClick={() => setOpen(false)}
+              className="fixed inset-0 z-[65] bg-foreground/35 backdrop-blur-[2px] lg:hidden"
+            />
+
+            <motion.div
+              key="sheet"
+              ref={panelRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={menuText}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: -14 }}
+              animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
+              transition={{ duration: 0.28, ease }}
+              className="fixed inset-x-3 top-[0.65rem] z-[70] flex max-h-[calc(100svh-1.5rem)] flex-col overflow-hidden rounded-[1.5rem] border border-border bg-background shadow-[0_32px_90px_-24px_rgba(13,13,12,0.38)] lg:hidden"
+            >
+              <div className="flex items-center justify-between border-b border-border/80 px-5 py-3.5">
+                <span className="text-[length:var(--text-label)] font-medium uppercase tracking-[0.09em] text-muted-foreground">
+                  {menuText}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label={closeText}
+                  className="flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-foreground/25 active:scale-95"
+                >
+                  <X aria-hidden="true" size={16} />
+                </button>
+              </div>
+
+              <div className="overflow-y-auto px-3 py-3">
+                <ul className="flex flex-col gap-0.5">
+                  {navItems.map((item, i) => {
+                    const hint = NAV_HINTS[item.href];
+                    return (
+                      <motion.li
+                        key={`${i}-${item.href}`}
+                        initial={reduce ? false : { opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.26, ease, delay: 0.04 + i * 0.03 }}
+                      >
+                        <a
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          className="group flex min-h-[3.25rem] items-center justify-between gap-3 rounded-[1rem] px-3 py-2.5 transition-colors hover:bg-card active:bg-secondary"
+                        >
+                          <div className="min-w-0">
+                            <p className="font-heading text-[1.0625rem] font-medium leading-tight tracking-[-0.02em] text-foreground">
+                              {item.name}
+                            </p>
+                            {hint && (
+                              <p className="mt-0.5 truncate text-[0.75rem] text-muted-foreground">
+                                {hint}
+                              </p>
+                            )}
+                          </div>
+                          <ChevronRight
+                            aria-hidden="true"
+                            size={16}
+                            className="shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
+                          />
+                        </a>
+                      </motion.li>
+                    );
+                  })}
+                </ul>
+
+                {(primaryButton || loginButton || secondaryButton) && (
+                  <div className="mt-3 border-t border-border/80 px-1 pt-3.5 pb-1">
+                    {primaryButton && (
+                      <a
+                        href={primaryButton.href}
+                        onClick={() => setOpen(false)}
+                        className="btn-primary w-full justify-between px-5"
+                      >
+                        <span className="text-left">{primaryButton.text}</span>
+                        <ArrowRight aria-hidden="true" size={15} className="shrink-0" />
+                      </a>
+                    )}
+
+                    {(secondaryButton || loginButton) && (
+                      <div className="mt-2 grid grid-cols-2 gap-2">
+                        {secondaryButton && (
+                          <a
+                            href={secondaryButton.href}
+                            onClick={() => setOpen(false)}
+                            className="btn-secondary min-h-[2.7rem] px-3 text-[0.8125rem]"
+                          >
+                            <span>{secondaryButton.text}</span>
+                          </a>
+                        )}
+                        {loginButton && (
+                          <a
+                            href={loginButton.href}
+                            target={isLoginExternal ? "_blank" : undefined}
+                            rel={isLoginExternal ? "noopener noreferrer" : undefined}
+                            onClick={() => setOpen(false)}
+                            className="btn-secondary min-h-[2.7rem] gap-1.5 px-3 text-[0.8125rem]"
+                          >
+                            <span>{loginButton.text}</span>
+                            {isLoginExternal && <ArrowUpRight aria-hidden="true" size={13} />}
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 )}
-                {loginButton && (
-                  <a
-                    href={loginButton.href}
-                    target={isLoginExternal ? "_blank" : undefined}
-                    rel={isLoginExternal ? "noopener noreferrer" : undefined}
-                    onClick={() => setOpen(false)}
-                    className="btn-secondary w-full"
-                  >
-                    <p>{loginButton.text}</p>
-                  </a>
-                )}
-                {secondaryButton && (
-                  <a href={secondaryButton.href} onClick={() => setOpen(false)} className="btn-secondary w-full">
-                    <p>{secondaryButton.text}</p>
-                  </a>
-                )}
-              </motion.div>
-            )}
-          </motion.div>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

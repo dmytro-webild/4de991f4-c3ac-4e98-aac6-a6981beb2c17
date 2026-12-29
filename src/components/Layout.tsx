@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import NavbarLoginTab from "@/components/navbars/NavbarLoginTab";
+import MobileBottomNav from "@/components/navbars/MobileBottomNav";
 import FooterSubscribeWordmark from "@/components/sections/footer/FooterSubscribeWordmark";
 import AiChatWidget from "@/components/chat/AiChatWidget";
 import AccessibilityWidget from "@/components/accessibility/AccessibilityWidget";
@@ -8,7 +9,7 @@ const LOGO_URL = "https://storage.googleapis.com/webild/users/user_3NJIHmRbfE0tq
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="pill" data-card="filled" data-pattern="none">
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-0" data-button="pill" data-card="filled" data-pattern="none">
       <a href="#main-content" className="a11y-skip-link">
         Skip to main content
       </a>
@@ -170,6 +171,7 @@ export default function Layout() {
       </footer>
       <AccessibilityWidget brand="NuvaLuxe Collective" />
       <AiChatWidget brand="NuvaLuxe Collective" logoSrc={LOGO_URL} />
+      <MobileBottomNav />
     </div>
   );
 }

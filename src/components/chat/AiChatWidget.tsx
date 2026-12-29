@@ -222,7 +222,7 @@ export default function AiChatWidget({
   const showStarterChips = messages.length === 1 && !typing;
 
   return (
-    <div className="fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-[calc(5.2rem+env(safe-area-inset-bottom))] right-3 z-[60] flex flex-col items-end gap-3 lg:bottom-6 lg:right-6">
       <AnimatePresence>
         {open && (
           <motion.section
@@ -235,7 +235,7 @@ export default function AiChatWidget({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? undefined : { opacity: 0, y: 14, scale: 0.96 }}
             transition={{ duration: base * 0.55, ease }}
-            className="flex h-[min(calc(100svh-6.25rem),37rem)] w-[min(calc(100vw-2rem),24.5rem)] origin-bottom-right flex-col overflow-hidden rounded-[1.5rem] border border-border bg-background text-foreground shadow-[0_32px_90px_-28px_rgba(13,13,12,0.45)]"
+            className="flex h-[min(calc(100svh-9.75rem-env(safe-area-inset-bottom)),37rem)] w-[min(calc(100vw-1.5rem),24.5rem)] origin-bottom-right flex-col overflow-hidden rounded-[1.5rem] border border-border bg-background text-foreground shadow-[0_32px_90px_-28px_rgba(13,13,12,0.45)] lg:h-[min(calc(100svh-6.25rem),37rem)] lg:w-[min(calc(100vw-2rem),24.5rem)]"
           >
             {/* Obsidian Header */}
             <div className="relative shrink-0 overflow-hidden bg-deep px-5 pb-3.5 pt-4 text-white">
@@ -827,16 +827,16 @@ export default function AiChatWidget({
         transition={{ duration: 0.25, ease }}
         className={`group flex items-center gap-2.5 rounded-full border border-white/15 bg-deep text-white shadow-[0_24px_60px_-18px_rgba(13,13,12,0.55)] transition-colors hover:border-accent/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
           open
-            ? "size-13 justify-center p-0"
-            : "size-13 justify-center p-0 sm:h-13 sm:w-auto sm:pl-3.5 sm:pr-5"
+            ? "size-11 justify-center p-0 lg:size-13"
+            : "size-11 justify-center p-0 lg:h-13 lg:w-auto lg:pl-3.5 lg:pr-5"
         }`}
       >
         {open ? (
-          <X aria-hidden="true" size={20} />
+          <X aria-hidden="true" size={18} />
         ) : (
           <>
-            <span className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
-              <MessageSquareText aria-hidden="true" size={15} />
+            <span className="relative flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground lg:size-8">
+              <MessageSquareText aria-hidden="true" size={14} />
               <span
                 aria-hidden="true"
                 className="absolute -right-0.5 -top-0.5 flex size-2.5 items-center justify-center rounded-full bg-deep"
@@ -844,7 +844,7 @@ export default function AiChatWidget({
                 <span className="size-1.5 rounded-full bg-accent" />
               </span>
             </span>
-            <span className="hidden flex-col items-start text-left sm:flex">
+            <span className="hidden flex-col items-start text-left lg:flex">
               <span className="text-[0.8125rem] font-medium leading-none tracking-[-0.01em] text-white">
                 Ask NuvaLuxe
               </span>

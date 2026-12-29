@@ -264,7 +264,7 @@ export default function ClientStoriesSpotlight({
           {...rise(0.2)}
           role="tablist"
           aria-label="Select business scenario"
-          className="mt-10 flex flex-wrap gap-2"
+          className="-mx-1 mt-8 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden"
         >
           {stories.map((story) => {
             const isActive = story.id === active.id;
@@ -275,7 +275,7 @@ export default function ClientStoriesSpotlight({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveId(story.id)}
-                className={`relative z-10 inline-flex items-center justify-center rounded-full px-5 py-2.5 text-[length:var(--text-small)] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                className={`relative z-10 inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full px-5 py-2.5 text-[length:var(--text-small)] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   isActive
                     ? "text-accent-foreground"
                     : "border border-white/15 bg-white/[0.04] text-white/75 hover:border-white/30 hover:text-white"
