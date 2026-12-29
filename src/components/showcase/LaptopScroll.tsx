@@ -7,7 +7,6 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { ChevronDown } from "lucide-react";
-import { frameBudget } from "@/components/kit/frameBudget";
 import { localModelSrc } from "@/components/kit/localModelSrc";
 import { useWebildHold } from "@/components/kit/webildReady";
 import { createRenderer, releaseRenderer } from "@/components/kit/webgl";
@@ -48,14 +47,18 @@ const VIEW_TILT = 0.49;
 const OPEN_ANGLE = DISPLAY.lean - VIEW_TILT;
 const CLOSED_ANGLE = Math.PI / 2 + DISPLAY.lean;
 const DISTANCE = 3.4;
-const OPEN_AT = 0.7;
+const OPEN_AT = 0.72;
+const CROSSFADE_END = 0.9;
+const DAMPING = 12;
+const SETTLE_EPSILON = 0.00025;
+const DRAW_EPSILON = 0.0001;
 const SCREEN_RATIO = DISPLAY.width / DISPLAY.height;
 const CORNER = 0.012;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const range = (v: number, a: number, b: number) => clamp01((v - a) / (b - a));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const smooth = (t: number) => t * t * (3 - 2 * t);
+const smoother = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 
 const roundedScreen = () => {
   const w = DISPLAY.width / 2;
@@ -236,47 +239,72 @@ const LaptopScroll = ({
     keyBed.position.set(0, -0.2983, 0.0075);
     body.add(shadow, keyBed);
 
-    const budget = frameBudget();
     let environment: THREE.WebGLRenderTarget | null = null;
     let loaded = false;
     let dead = false;
     let inView = true;
+    let travel = 1;
+    let currentProgress = reduce ? 1 : 0;
+    let targetProgress = reduce ? 1 : 0;
+    let rafId = 0;
+    let lastTick = 0;
     let drawn = -1;
-    let lastDraw = 0;
     let videoFrame = 0;
+
+    let lastHeadingOpacity = -1;
+    let lastHeadingPointer = "";
+    let lastCueOpacity = -1;
+    let lastCanvasOpacity = "";
+    let lastScreenOpacity = -1;
+    let lastScreenPointer = "";
+
+    const readProgress = () =>
+      reduce ? 1 : clamp01(-section.getBoundingClientRect().top / travel);
 
     const draw = (opened: number) => {
       if (!renderer || !loaded) return;
       drawn = opened;
       lid.rotation.x = mix(CLOSED_ANGLE, OPEN_ANGLE, opened);
-      displayMaterial.color.setScalar(smooth(range(opened, 0.2, 0.8)));
+      displayMaterial.color.setScalar(smoother(range(opened, 0.16, 0.84)));
       renderer.render(scene, camera);
     };
 
-    const render = () => {
-      const travel = section.offsetHeight - stage.offsetHeight;
-      const progress = reduce ? 1 : clamp01(-section.getBoundingClientRect().top / Math.max(1, travel));
-      const opened = smooth(range(progress, 0, OPEN_AT));
-      const faded = reduce ? 0 : range(progress, 0.06, 0.3);
-      const cueFade = reduce ? 1 : range(progress, 0, 0.09);
+    const shouldWriteOpacity = (next: number, prev: number) =>
+      next !== prev && (next === 0 || next === 1 || Math.abs(next - prev) > 0.0005);
 
-      heading.style.opacity = String(1 - faded);
-      heading.style.transform = `translate3d(0, ${(-faded * 3.5).toFixed(3)}rem, 0)`;
-      heading.style.pointerEvents = faded > 0.6 ? "none" : "auto";
+    const applyFrame = (progress: number) => {
+      const opened = reduce ? 1 : smoother(range(progress, 0, OPEN_AT));
+      const faded = reduce ? 0 : smoother(range(progress, 0.04, 0.34));
+      const cueFade = reduce ? 1 : smoother(range(progress, 0, 0.12));
 
-      if (cue) {
-        cue.style.opacity = String(1 - cueFade);
-        cue.style.transform = `translate3d(0, ${(cueFade * 0.75).toFixed(3)}rem, 0)`;
+      const headingOpacity = 1 - faded;
+      if (shouldWriteOpacity(headingOpacity, lastHeadingOpacity)) {
+        lastHeadingOpacity = headingOpacity;
+        heading.style.opacity = headingOpacity.toFixed(4);
+        heading.style.transform = `translate3d(0, ${(-faded * 3.5).toFixed(3)}rem, 0)`;
+      }
+      const headingPointer = faded > 0.6 ? "none" : "auto";
+      if (headingPointer !== lastHeadingPointer) {
+        lastHeadingPointer = headingPointer;
+        heading.style.pointerEvents = headingPointer;
       }
 
-      canvas.style.opacity = loaded ? "1" : "0";
-
-      if (inView && opened !== drawn) {
-        const now = performance.now();
-        if (renderer && now - lastDraw < 80 && budget.measure(now - lastDraw)) {
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) * budget.scale());
+      if (cue) {
+        const cueOpacity = 1 - cueFade;
+        if (shouldWriteOpacity(cueOpacity, lastCueOpacity)) {
+          lastCueOpacity = cueOpacity;
+          cue.style.opacity = cueOpacity.toFixed(4);
+          cue.style.transform = `translate3d(0, ${(cueFade * 0.75).toFixed(3)}rem, 0)`;
         }
-        lastDraw = now;
+      }
+
+      const canvasOpacity = loaded ? "1" : "0";
+      if (canvasOpacity !== lastCanvasOpacity) {
+        lastCanvasOpacity = canvasOpacity;
+        canvas.style.opacity = canvasOpacity;
+      }
+
+      if (loaded && Math.abs(opened - drawn) > DRAW_EPSILON) {
         draw(opened);
       }
 
@@ -291,16 +319,76 @@ const LaptopScroll = ({
         }
       }
 
-      const settled = loaded ? range(progress, OPEN_AT, OPEN_AT + 0.05) : 0;
+      const settled = loaded ? smoother(range(progress, OPEN_AT, CROSSFADE_END)) : 0;
       const screenOpacity = renderer ? settled : opened;
-      screen.style.opacity = String(screenOpacity);
-      screen.style.pointerEvents = screenOpacity > 0.9 ? "auto" : "none";
+      if (shouldWriteOpacity(screenOpacity, lastScreenOpacity)) {
+        lastScreenOpacity = screenOpacity;
+        screen.style.opacity = screenOpacity.toFixed(4);
+      }
+      const screenPointer = screenOpacity > 0.85 ? "auto" : "none";
+      if (screenPointer !== lastScreenPointer) {
+        lastScreenPointer = screenPointer;
+        screen.style.pointerEvents = screenPointer;
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTick = 0;
+    };
+
+    const tick = (now: number) => {
+      rafId = 0;
+      if (dead || !inView) {
+        lastTick = 0;
+        return;
+      }
+
+      targetProgress = readProgress();
+      const dt = lastTick ? Math.min(0.05, Math.max(0.001, (now - lastTick) / 1000)) : 1 / 60;
+      lastTick = now;
+
+      if (reduce) {
+        currentProgress = 1;
+      } else {
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) <= SETTLE_EPSILON) {
+          currentProgress = targetProgress;
+        } else {
+          currentProgress += diff * (1 - Math.exp(-DAMPING * dt));
+        }
+      }
+
+      applyFrame(currentProgress);
+
+      if (!reduce && Math.abs(targetProgress - currentProgress) > SETTLE_EPSILON) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        lastTick = 0;
+      }
+    };
+
+    const schedule = (snap = false) => {
+      if (dead) return;
+      targetProgress = readProgress();
+      if (snap || reduce) {
+        currentProgress = targetProgress;
+        stopLoop();
+        applyFrame(currentProgress);
+        return;
+      }
+      if (!inView || rafId) return;
+      rafId = requestAnimationFrame(tick);
     };
 
     const measure = () => {
       const stageWidth = stage.clientWidth;
       const stageHeight = stage.clientHeight;
       const portrait = stageWidth < stageHeight;
+      travel = Math.max(1, section.offsetHeight - stage.offsetHeight);
 
       const laptop = portrait
         ? Math.min(stageWidth * 0.78, stageHeight * (reduce ? 0.38 : 0.44))
@@ -333,10 +421,10 @@ const LaptopScroll = ({
         virtualScreenRef.current.style.transform = `scale(${scale.toFixed(5)})`;
       }
 
-      renderer?.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) * budget.scale());
+      renderer?.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer?.setSize(stageWidth, stageHeight, false);
       drawn = -1;
-      render();
+      schedule(true);
     };
 
     const showMedia = () => {
@@ -353,7 +441,7 @@ const LaptopScroll = ({
       displayMaterial.map = texture;
       displayMaterial.needsUpdate = true;
       drawn = -1;
-      render();
+      schedule(true);
     };
 
     const paintCanvasTexture = () => {
@@ -367,7 +455,8 @@ const LaptopScroll = ({
         displayMaterial.map = texture;
         displayMaterial.needsUpdate = true;
         drawn = -1;
-        render();
+        schedule(false);
+        if (!rafId && inView) applyFrame(currentProgress);
       };
       canvasCleanup = renderScreenCanvas(ctx, LAPTOP_SCREEN_WIDTH, LAPTOP_SCREEN_HEIGHT, commit);
       commit();
@@ -386,7 +475,7 @@ const LaptopScroll = ({
 
     const playFrame = () => {
       const opened = drawn;
-      if (inView && opened > 0.2 && Number(screen.style.opacity) < 1) draw(opened);
+      if (inView && opened > 0.2 && lastScreenOpacity < 1) draw(opened);
       videoFrame = video?.requestVideoFrameCallback?.(playFrame) ?? 0;
     };
     if (video && !reduce) videoFrame = video.requestVideoFrameCallback?.(playFrame) ?? 0;
@@ -435,7 +524,7 @@ const LaptopScroll = ({
           if (dead) return;
           loaded = true;
           drawn = -1;
-          render();
+          schedule(true);
           ready();
         })
         .catch((error) => {
@@ -443,27 +532,39 @@ const LaptopScroll = ({
           console.warn("LaptopScroll: model failed to load", error);
           releaseRenderer(renderer);
           renderer = null;
-          render();
+          schedule(true);
           ready();
         });
     }
+
+    const onScroll = () => schedule(false);
 
     measure();
     const resize = new ResizeObserver(measure);
     resize.observe(stage);
     const view = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      if (inView) render();
+      const next = entry.isIntersecting;
+      if (next === inView) return;
+      inView = next;
+      if (inView) {
+        schedule(false);
+      } else {
+        targetProgress = readProgress();
+        currentProgress = targetProgress;
+        stopLoop();
+        applyFrame(currentProgress);
+      }
     });
     view.observe(section);
-    if (!reduce) window.addEventListener("scroll", render, { passive: true });
+    if (!reduce) window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       dead = true;
+      stopLoop();
       canvasCleanup?.();
       resize.disconnect();
       view.disconnect();
-      window.removeEventListener("scroll", render);
+      window.removeEventListener("scroll", onScroll);
       if (media) media.removeEventListener(mediaEvent, showMedia);
       if (videoFrame) video?.cancelVideoFrameCallback?.(videoFrame);
       scene.traverse((node) => {
@@ -513,10 +614,13 @@ const LaptopScroll = ({
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 h-full w-full opacity-0 transition-opacity duration-500"
+          className="pointer-events-none absolute inset-0 z-20 h-full w-full opacity-0 transition-opacity duration-500 will-change-[opacity]"
         />
 
-        <div ref={screenRef} className="pointer-events-none absolute z-30 overflow-hidden opacity-0 bg-background">
+        <div
+          ref={screenRef}
+          className="pointer-events-none absolute z-30 overflow-hidden bg-background opacity-0 will-change-[opacity]"
+        >
           {isCustomScreen ? (
             <div
               ref={virtualScreenRef}
@@ -554,7 +658,7 @@ const LaptopScroll = ({
         <div
           ref={cueRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex justify-center motion-reduce:hidden"
+          className="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex justify-center will-change-[transform,opacity] motion-reduce:hidden"
         >
           <div className="flex flex-col items-center gap-1 text-muted-foreground/75">
             <span className="h-5 w-px bg-gradient-to-b from-transparent to-foreground/35" />
