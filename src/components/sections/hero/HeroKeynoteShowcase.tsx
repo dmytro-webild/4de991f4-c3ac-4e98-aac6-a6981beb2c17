@@ -508,7 +508,7 @@ export default function HeroKeynoteShowcase({
   );
 
   const headerContent = (
-    <div className="mx-auto flex max-w-[54rem] flex-col items-center">
+    <div className="mx-auto flex max-w-[60rem] flex-col items-center">
       {tag && (
         <motion.div
           {...rise(0)}
@@ -527,10 +527,10 @@ export default function HeroKeynoteShowcase({
         words={headlineWords}
         after={headlineAfter}
         wordClassName={headlineWordClassName}
-        afterClassName="text-muted-foreground"
+        afterClassName="text-muted-foreground md:block"
         speed={8}
         pause={2200}
-        className="mt-4 max-w-[18ch] text-balance text-center text-[length:var(--text-display)] font-medium leading-[1.02] tracking-[-0.045em] text-foreground"
+        className="mt-4 max-w-[24ch] text-balance text-center text-[length:var(--text-h1)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground md:max-w-none"
       />
 
       {description && (
