@@ -39,10 +39,6 @@ export default function Layout() {
               href: "#faq"
             }
           ]}
-          primaryButton={{
-            text: "Request My Free Digital Presence Audit",
-            href: "#contact"
-          }}
           secondaryButton={{
             text: "See How It Works",
             href: "#how-it-works"

@@ -194,16 +194,11 @@ export default function HeroKeynoteShowcase({
           navX += ctx.measureText(item).width + 32;
         }
 
-        // Right nav buttons
+        // Right nav link
         ctx.font = `500 13px ${bodyFont}`;
         ctx.fillStyle = fg;
-        ctx.fillText(secondaryButton.text, 945, 34);
-        drawRoundRect(ctx, 1086, 16, 102, 36, 18);
-        ctx.fillStyle = fg;
-        ctx.fill();
-        ctx.fillStyle = bg;
-        ctx.textAlign = "center";
-        ctx.fillText("Free Audit", 1137, 34);
+        ctx.textAlign = "right";
+        ctx.fillText(secondaryButton.text, w - 56, 34);
         ctx.textAlign = "left";
 
         // Left column: eyebrow pill
@@ -612,14 +607,6 @@ export default function HeroKeynoteShowcase({
           {secondaryButton && (
             <a href={secondaryButton.href} className="text-[13px] font-medium text-foreground/75 transition-colors hover:text-foreground">
               {secondaryButton.text}
-            </a>
-          )}
-          {primaryButton && (
-            <a
-              href={primaryButton.href}
-              className="inline-flex h-9 items-center justify-center rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              Free Audit
             </a>
           )}
         </div>

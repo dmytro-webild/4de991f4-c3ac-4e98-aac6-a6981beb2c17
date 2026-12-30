@@ -41,7 +41,7 @@ export default function NavbarLoginTab({
   brand = "Veyra",
   logoSrc,
   navItems = DEFAULT_ITEMS,
-  primaryButton = { text: "Start for free", href: "#pricing" },
+  primaryButton,
   secondaryButton = { text: "Log in", href: "#" },
   loginButton,
   menuText = "Menu",
@@ -276,7 +276,7 @@ export default function NavbarLoginTab({
                     )}
 
                     {(secondaryButton || loginButton) && (
-                      <div className="mt-2 grid grid-cols-2 gap-2">
+                      <div className={`${primaryButton ? "mt-2 " : ""}grid grid-cols-2 gap-2`}>
                         {secondaryButton && (
                           <a
                             href={secondaryButton.href}
