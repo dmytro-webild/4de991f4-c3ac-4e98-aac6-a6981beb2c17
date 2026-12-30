@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Compass, Layers, Tag } from "lucide-react";
+import { Compass, Layers, Tag } from "lucide-react";
 
 type BottomNavItem = {
   id: string;
   label: string;
   href: string;
   targetIds: string[];
-  kind: "link" | "cta";
 };
 
 const ITEMS: BottomNavItem[] = [
@@ -16,36 +15,25 @@ const ITEMS: BottomNavItem[] = [
     label: "Process",
     href: "#how-it-works",
     targetIds: ["process", "how-it-works", "capabilities"],
-    kind: "link",
   },
   {
     id: "solutions",
     label: "Solutions",
     href: "#services",
     targetIds: ["services", "integrations"],
-    kind: "link",
   },
   {
     id: "offers",
     label: "Offers",
     href: "#pricing",
     targetIds: ["pricing", "compare"],
-    kind: "link",
-  },
-  {
-    id: "audit",
-    label: "Free Audit",
-    href: "#contact",
-    targetIds: ["contact", "cta"],
-    kind: "cta",
   },
 ];
 
 const getIcon = (id: string) => {
   if (id === "process") return Compass;
   if (id === "solutions") return Layers;
-  if (id === "offers") return Tag;
-  return ArrowUpRight;
+  return Tag;
 };
 
 export default function MobileBottomNav() {
@@ -102,21 +90,6 @@ export default function MobileBottomNav() {
         {ITEMS.map((item) => {
           const Icon = getIcon(item.id);
           const isActive = activeId === item.id;
-          const isCta = item.kind === "cta";
-
-          if (isCta) {
-            return (
-              <a
-                key={item.id}
-                href={item.href}
-                onClick={() => setActiveId(item.id)}
-                className="inline-flex min-h-[2.65rem] shrink-0 items-center justify-center gap-1.5 rounded-full bg-primary px-3.5 text-[0.75rem] font-medium leading-none text-primary-foreground transition-transform active:scale-95"
-              >
-                <span className="whitespace-nowrap">{item.label}</span>
-                <Icon aria-hidden="true" size={13} strokeWidth={2.2} />
-              </a>
-            );
-          }
 
           return (
             <a
