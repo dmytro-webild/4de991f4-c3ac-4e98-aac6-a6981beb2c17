@@ -29,7 +29,7 @@ export default function HomePage() {
           mutedTitle="to a booked appointment."
           description="NuvaLuxe Collective builds websites and AI follow-up systems that capture inquiries, respond after hours, and help your team book appointments."
           primaryButton={{
-            text: "Request My Free Digital Presence Audit",
+            text: "Learn more",
             href: "#contact"
           }}
           secondaryButton={{
